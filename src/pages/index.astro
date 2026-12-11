@@ -12,11 +12,11 @@ const posts = (await getAllPosts()).slice(0, 3);
 <Layout description={SITE.description}>
   <div class="pt-8 pb-8 sm:pt-12 lg:pt-16">
     <section class="surface-panel">
-      <h1 class="font-heading text-3xl font-extrabold tracking-wide text-[#123744] dark:text-[#dbf2ef] sm:text-4xl">
+      <h1 class="font-heading text-3xl font-extrabold tracking-wide text-[#162d35] dark:text-[#deeced] sm:text-4xl">
         <TerminalPrompt />
         <Gradient>Hey there, welcome!</Gradient>
       </h1>
-      <p class="mt-4 max-w-3xl text-base leading-relaxed text-[#35535f] dark:text-[#9cc2c9]">
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-[#2d4852] dark:text-[#a8bfc6]">
         I'm a VP and Software Architect based in Brisbane, Australia, with a focus
         on AI, distributed systems, and cloud-native applications. Over the
         years, I've worked across the medical, manufacturing, MMM, and AEC
@@ -25,20 +25,20 @@ const posts = (await getAllPosts()).slice(0, 3);
       </p>
 
       <ul
-        class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.72rem] tracking-[0.2em] text-[#537884] uppercase dark:text-[#7caab2]"
+        class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.72rem] tracking-[0.2em] text-[#4a6671] uppercase dark:text-[#829ca5]"
       >
         <li class="flex items-center gap-2">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#de8b3a]" aria-hidden="true"
+          <span class="h-1.5 w-1.5 rounded-full bg-[#d99c43]" aria-hidden="true"
           ></span>
           Artificial Intelligence
         </li>
         <li class="flex items-center gap-2">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#3fd3c6]" aria-hidden="true"
+          <span class="h-1.5 w-1.5 rounded-full bg-[#46c4be]" aria-hidden="true"
           ></span>
           Distributed Systems
         </li>
         <li class="flex items-center gap-2">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#c08b3f]" aria-hidden="true"
+          <span class="h-1.5 w-1.5 rounded-full bg-[#c99242]" aria-hidden="true"
           ></span>
           Cloud Native
         </li>
@@ -50,7 +50,7 @@ const posts = (await getAllPosts()).slice(0, 3);
     </section>
 
     <section class="mt-10">
-      <h2 class="font-heading mb-4 text-2xl font-bold text-[#163f4c] dark:text-[#cfecea]">
+      <h2 class="font-heading mb-4 text-2xl font-bold text-[#162d35] dark:text-[#deeced]">
         <Gradient>Recent Posts</Gradient>
       </h2>
       <PostList posts={posts} />

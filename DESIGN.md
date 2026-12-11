@@ -2,20 +2,20 @@
 name: Alex Meyer-Gleaves Blog
 description: A neon-industrial technical blog balancing expressive cyberpunk styling with disciplined long-form readability.
 colors:
-  signal-amber: "#de8b3a"
-  signal-teal: "#3fd3c6"
-  page-bg-light: "#f3f8f9"
-  page-bg-dark: "#071822"
-  panel-light: "#f6fafb"
-  panel-dark: "#081b24"
-  border-light: "#7ba2ac"
-  border-dark: "#1f4856"
-  text-primary-light: "#163642"
-  text-primary-dark: "#c2dbe0"
-  text-secondary-light: "#456a76"
-  text-secondary-dark: "#7fa7b0"
-  code-bg-light: "#dce7ea"
-  code-bg-dark: "#102833"
+  signal-amber: "#d99c43"
+  signal-teal: "#46c4be"
+  page-bg-light: "#f2f5f6"
+  page-bg-dark: "#0a1216"
+  panel-light: "#f6f8f9"
+  panel-dark: "#0d171d"
+  border-light: "#849da5"
+  border-dark: "#253d47"
+  text-primary-light: "#162d35"
+  text-primary-dark: "#cad9de"
+  text-secondary-light: "#4a6671"
+  text-secondary-dark: "#829ca5"
+  code-bg-light: "#e0e8eb"
+  code-bg-dark: "#14252d"
 typography:
   display:
     fontFamily: "Nunito, sans-serif"
@@ -52,30 +52,30 @@ spacing:
   xxl: "2rem"
 components:
   control-base:
-    backgroundColor: "#eff6f8"
-    textColor: "#10303b"
+    backgroundColor: "#ebf0f2"
+    textColor: "#162d35"
     rounded: "{rounded.sm}"
     padding: "0.5rem"
   control-base-dark:
-    backgroundColor: "#0d2530"
-    textColor: "#b6d7dc"
+    backgroundColor: "#132229"
+    textColor: "#bcd0d6"
     rounded: "{rounded.sm}"
     padding: "0.5rem"
   signal-chip:
-    backgroundColor: "#f6ecdf"
-    textColor: "#975815"
+    backgroundColor: "#f5ede0"
+    textColor: "#865513"
     rounded: "{rounded.pill}"
     padding: "0.25rem 0.75rem"
   signal-chip-dark:
-    backgroundColor: "#12333d"
-    textColor: "#8ce0d8"
+    backgroundColor: "#132c33"
+    textColor: "#88d6d2"
     rounded: "{rounded.pill}"
     padding: "0.25rem 0.75rem"
   nav-link:
-    textColor: "#123744"
+    textColor: "#2d4852"
     typography: "{typography.label}"
   nav-link-dark:
-    textColor: "#b8d9de"
+    textColor: "#a8bfc6"
     typography: "{typography.label}"
 ---
 
@@ -100,20 +100,20 @@ This system explicitly rejects generic SaaS dashboard aesthetics, corporate cons
 
 ## 2. Colors
 
-The palette is now a committed cyberpunk duo: amber warmth and teal coolness balanced over deep blue-slate neutrals.
+The palette is a committed cyberpunk duo: burnished golden-amber warmth and atmospheric steel-cyan coolness balanced over deep obsidian-slate neutrals.
 
 ### Primary
-- **Signal Amber** (#de8b3a): Warm emphasis for active highlights, icon accents, and interaction glow.
-- **Signal Teal** (#3fd3c6): Cool emphasis for dark-mode focus, hover treatments, and motion glints.
+- **Signal Amber** (#d99c43): Warm golden emphasis for active highlights, icon accents, and interaction glow.
+- **Signal Teal** (#46c4be): Cool steel-cyan emphasis for dark-mode focus, hover treatments, and motion glints.
 
 ### Neutral
-- **Mist Field** (#f3f8f9): Light-mode base canvas.
-- **Deep Bay** (#071822): Dark-mode base canvas.
-- **Panel Glass** (#f6fafb / #081b24): Surface containers, nav bars, and footer blocks.
-- **Structural Rail** (#7ba2ac / #1f4856): Border and edge framing in light/dark.
-- **Ink Main** (#163642 / #c2dbe0): Primary reading text.
-- **Ink Support** (#456a76 / #7fa7b0): Secondary metadata and support text.
-- **Code Surfaces** (#dce7ea / #102833): Inline code chip backgrounds.
+- **Mist Field** (#f2f5f6): Light-mode base canvas.
+- **Deep Bay** (#0a1216): Dark-mode base canvas.
+- **Panel Glass** (#f6f8f9 / #0d171d): Surface containers, nav bars, and footer blocks.
+- **Structural Rail** (#849da5 / #253d47): Border and edge framing in light/dark.
+- **Ink Main** (#162d35 / #cad9de): Primary reading text.
+- **Ink Support** (#4a6671 / #829ca5): Secondary metadata and support text.
+- **Code Surfaces** (#e0e8eb / #14252d): Inline code chip backgrounds.
 
 ### Named Rules (optional, powerful)
 **The Dual-Signal Rule.** Amber and teal must appear as paired signals, never as competing decorative floods.
@@ -143,9 +143,9 @@ The palette is now a committed cyberpunk duo: amber warmth and teal coolness bal
 Depth is hybrid: tonal layering plus controlled glow/shadow stacks. Surfaces use translucent backgrounds and soft blur, while controls gain depth only during interaction through micro-lift and pulse effects.
 
 ### Shadow Vocabulary (if applicable)
-- **Ambient Surface** (`0 20px 45px rgba(6,24,37,0.08)`): Light-mode panel depth for cards and container surfaces.
-- **Night Surface** (`0 26px 50px rgba(3,10,18,0.45)`): Dark-mode panel depth to separate content layers.
-- **Interaction Halo** (`0 0 12px rgba(222,139,58,0.22)` / `0 0 14px rgba(63,211,198,0.24)`): Scanner/pulse feedback for interactive controls.
+- **Ambient Surface** (`0 20px 45px rgba(8,18,24,0.08)`): Light-mode panel depth for cards and container surfaces.
+- **Night Surface** (`0 26px 50px rgba(4,8,12,0.48)`): Dark-mode panel depth to separate content layers.
+- **Interaction Halo** (`0 0 12px rgba(217,156,67,0.22)` / `0 0 14px rgba(70,196,190,0.24)`): Scanner/pulse feedback for interactive controls.
 
 ### Named Rules (optional)
 **The Controlled-Glow Rule.** Glow is reserved for interaction and framing moments; persistent ambient haze must stay subtle.
