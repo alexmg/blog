@@ -3,15 +3,27 @@ name: Alex Meyer-Gleaves Blog
 description: A neon-industrial technical blog balancing expressive cyberpunk styling with disciplined long-form readability.
 colors:
   signal-amber: "#d99c43"
+  signal-amber-bright: "#ecc478"
   signal-teal: "#46c4be"
+  signal-teal-bright: "#66d6d0"
+  ink-amber-light: "#865513"
+  ink-teal-dark: "#88d6d2"
   page-bg-light: "#f2f5f6"
   page-bg-dark: "#0a1216"
   panel-light: "#f6f8f9"
+  panel-glass-light: "#ffffff"
+  panel-mist-light: "#ebf0f2"
   panel-dark: "#0d171d"
+  chip-bg-light: "#f5ede0"
+  chip-hover-light: "#efe0c7"
   border-light: "#849da5"
   border-dark: "#253d47"
+  border-card-dark: "#2a4550"
+  shadow-void: "#03070a"
   text-primary-light: "#162d35"
   text-primary-dark: "#cad9de"
+  text-body-light: "#2d4852"
+  text-body-dark: "#a8bfc6"
   text-secondary-light: "#4a6671"
   text-secondary-dark: "#829ca5"
   code-bg-light: "#e0e8eb"
@@ -32,6 +44,12 @@ typography:
     fontSize: "0.875rem"
     fontWeight: 700
     lineHeight: 1.3
+  eyebrow:
+    fontFamily: "Cabin, sans-serif"
+    fontSize: "0.72rem"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0.2em"
   code:
     fontFamily: "Inconsolata, monospace"
     fontSize: "0.875rem"
@@ -103,15 +121,16 @@ This system explicitly rejects generic SaaS dashboard aesthetics, corporate cons
 The palette is a committed cyberpunk duo: burnished golden-amber warmth and atmospheric steel-cyan coolness balanced over deep obsidian-slate neutrals.
 
 ### Primary
-- **Signal Amber** (#d99c43): Warm golden emphasis for active highlights, icon accents, and interaction glow.
-- **Signal Teal** (#46c4be): Cool steel-cyan emphasis for dark-mode focus, hover treatments, and motion glints.
+- **Signal Amber** (#d99c43, hover glint #ecc478, accessible light ink #865513): Warm golden emphasis for active highlights, icon accents, chips, and interaction glow.
+- **Signal Teal** (#46c4be, hover glint #66d6d0, accessible dark ink #88d6d2): Cool steel-cyan emphasis for dark-mode focus, hover treatments, chips, and motion glints.
 
 ### Neutral
 - **Mist Field** (#f2f5f6): Light-mode base canvas.
 - **Deep Bay** (#0a1216): Dark-mode base canvas.
-- **Panel Glass** (#f6f8f9 / #0d171d): Surface containers, nav bars, and footer blocks.
-- **Structural Rail** (#849da5 / #253d47): Border and edge framing in light/dark.
-- **Ink Main** (#162d35 / #cad9de): Primary reading text.
+- **Panel Glass** (#f6f8f9 / #0d171d, with #ffffff translucency and #ebf0f2 / #f5ede0 / #efe0c7 light-mode control & chip surfaces): Surface containers, nav bars, and footer blocks.
+- **Structural Rail** (#849da5 / #253d47, with #2a4550 dark card edges and #03070a shadow base): Border and edge framing in light/dark.
+- **Ink Main** (#162d35 / #cad9de): Primary headings and lead copy.
+- **Ink Body** (#2d4852 / #a8bfc6): Navigation links, table cells, and body copy.
 - **Ink Support** (#4a6671 / #829ca5): Secondary metadata and support text.
 - **Code Surfaces** (#e0e8eb / #14252d): Inline code chip backgrounds.
 
@@ -134,6 +153,7 @@ The palette is a committed cyberpunk duo: burnished golden-amber warmth and atmo
 - **Title** (600, 1.25rem, 1.35): Subsection titles and medium-prominence callouts.
 - **Body** (400, 1rem, 1.6): Paragraph content and primary reading text (target line length: 65-75ch where possible).
 - **Label** (700, 0.875rem, 1.3): Navigation links, metadata labels, and compact controls.
+- **Eyebrow** (400, 0.72rem, 1.4, tracking 0.2em): Uppercase topic markers on the home hero card.
 
 ### Named Rules (optional)
 **The Dual-Voice Rule.** Headings carry identity; body copy carries trust. Do not swap these duties.
