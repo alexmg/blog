@@ -3,8 +3,8 @@ import type { APIContext } from "astro";
 import { getAllPosts } from "@/utils/data-utils";
 import { Resvg, type ResvgRenderOptions } from "@resvg/resvg-js";
 import { encode } from "html-entities";
-import fs from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 
 const dimensions = {
   width: 1200,
@@ -13,6 +13,25 @@ const dimensions = {
 
 const MAX_TITLE_WIDTH = 1060;
 const FONT_PATH = path.join(process.cwd(), "fonts", "Nunito-Bold.ttf");
+const PUBLIC_DIR = path.join(process.cwd(), "public");
+
+let embeddedImagesPromise: Promise<{
+  logoBase64: string;
+  bannerBase64: string;
+}> | null = null;
+
+function getEmbeddedImages() {
+  if (!embeddedImagesPromise) {
+    embeddedImagesPromise = Promise.all([
+      sharp(path.join(PUBLIC_DIR, "logo.webp")).png().toBuffer(),
+      sharp(path.join(PUBLIC_DIR, "banner.webp")).png().toBuffer(),
+    ]).then(([logoPng, bannerPng]) => ({
+      logoBase64: `data:image/png;base64,${logoPng.toString("base64")}`,
+      bannerBase64: `data:image/png;base64,${bannerPng.toString("base64")}`,
+    }));
+  }
+  return embeddedImagesPromise;
+}
 
 const measureFontOptions: ResvgRenderOptions = {
   font: {
@@ -28,10 +47,17 @@ function measureTextWidth(text: string, fontSize: number): number {
   return new Resvg(svg, measureFontOptions).getBBox()?.width ?? 0;
 }
 
-function fitTextWithEllipsis(text: string, fontSize: number, maxWidth: number): string {
+function fitTextWithEllipsis(
+  text: string,
+  fontSize: number,
+  maxWidth: number,
+): string {
   if (measureTextWidth(text, fontSize) <= maxWidth) return text;
   let end = text.length;
-  while (end > 1 && measureTextWidth(text.slice(0, end).trimEnd() + "...", fontSize) > maxWidth) {
+  while (
+    end > 1 &&
+    measureTextWidth(text.slice(0, end).trimEnd() + "...", fontSize) > maxWidth
+  ) {
     end--;
   }
   return text.slice(0, end).trimEnd() + "...";
@@ -65,7 +91,11 @@ function layoutTitle(title: string, baseSize: number): TitleLayout {
   }
 
   for (let fontSize = 60; fontSize >= 48; fontSize -= 2) {
-    let bestSplit: { lines: [string, string]; maxW: number; diff: number } | null = null;
+    let bestSplit: {
+      lines: [string, string];
+      maxW: number;
+      diff: number;
+    } | null = null;
 
     for (let i = 1; i < words.length; i++) {
       const firstLine = words.slice(0, i).join(" ");
@@ -95,7 +125,13 @@ function layoutTitle(title: string, baseSize: number): TitleLayout {
   let idx = 0;
   while (idx < words.length && lines.length < 3) {
     if (lines.length === 2) {
-      lines.push(fitTextWithEllipsis(words.slice(idx).join(" "), fallbackSize, MAX_TITLE_WIDTH));
+      lines.push(
+        fitTextWithEllipsis(
+          words.slice(idx).join(" "),
+          fallbackSize,
+          MAX_TITLE_WIDTH,
+        ),
+      );
       idx = words.length;
       break;
     }
@@ -152,6 +188,7 @@ export async function GET({ params, site }: APIContext) {
   }
 
   const titleLayout = layoutTitle(title, titleSize);
+  const { logoBase64, bannerBase64 } = await getEmbeddedImages();
 
   // Create the OG image
   const svg = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -163,7 +200,7 @@ export async function GET({ params, site }: APIContext) {
       </defs>
       
       <!-- Background image -->
-      <image xlink:href="/banner.png" width="${dimensions.width}" height="${dimensions.height}" preserveAspectRatio="xMidYMid slice" />
+      <image xlink:href="${bannerBase64}" width="${dimensions.width}" height="${dimensions.height}" preserveAspectRatio="xMidYMid slice" />
       
       <!-- Semi-transparent overlay -->
       <rect width="${dimensions.width}" height="${dimensions.height}" fill="#081115" opacity="0.52" />
@@ -173,7 +210,7 @@ export async function GET({ params, site }: APIContext) {
         <!-- Circle background -->
         <circle cx="0" cy="0" r="100" fill="#0d171d" stroke="#358d91" stroke-width="10" />
         <!-- Logo image properly centered -->
-        <image xlink:href="/logo.png" x="-100" y="-100" width="200" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#circleClip)" />
+        <image xlink:href="${logoBase64}" x="-100" y="-100" width="200" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#circleClip)" />
       </g>
       <!-- Title fitted cleanly within horizontal margins -->
       ${titleLayout.lines
@@ -207,20 +244,6 @@ export async function GET({ params, site }: APIContext) {
     </svg>
   `;
 
-  // Read local image files
-  const logoPath = path.join(process.cwd(), "public", "logo.png");
-  const logoData = await fs.readFile(logoPath);
-  const logoBase64 = `data:image/png;base64,${logoData.toString("base64")}`;
-
-  const bannerPath = path.join(process.cwd(), "public", "banner.png");
-  const bannerData = await fs.readFile(bannerPath);
-  const bannerBase64 = `data:image/png;base64,${bannerData.toString("base64")}`;
-
-  // Update svg to use embedded base64 images
-  const svgWithEmbeddedImages = svg
-    .replace("/logo.png", logoBase64)
-    .replace("/banner.png", bannerBase64);
-
   // Configure resvg with font and size options
   const opts: ResvgRenderOptions = {
     font: {
@@ -236,7 +259,7 @@ export async function GET({ params, site }: APIContext) {
   };
 
   // Render SVG to PNG
-  const resvg = new Resvg(svgWithEmbeddedImages, opts);
+  const resvg = new Resvg(svg, opts);
   const pngData = resvg.render().asPng();
 
   // Return PNG with proper headers
