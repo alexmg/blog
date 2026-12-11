@@ -6,7 +6,9 @@ import ThemeToggle from "./ThemeToggle.astro";
 import MenuToggle from "./MenuToggle.astro";
 ---
 
-<header class="relative z-10 w-full border-b border-[#849da5]/35 dark:border-[#253d47]">
+<header
+  class="relative z-10 w-full border-b border-[#849da5]/35 dark:border-[#253d47]"
+>
   <!-- Banner -->
   <div
     class="h-52 w-full bg-cover bg-center"
@@ -33,28 +35,64 @@ import MenuToggle from "./MenuToggle.astro";
   </div>
   <!-- Logo -->
   <div class="relative mx-auto max-w-7xl">
-    <div class="absolute left-4 z-30 -translate-y-[62%] transform sm:left-6 lg:left-8">
+    <div
+      class="absolute left-4 z-30 -translate-y-[62%] transform sm:left-6 lg:left-8"
+    >
       <a href="/" aria-hidden="true" tabindex="-1" class="cursor-pointer">
         <img
           src="/logo.webp"
           alt={SITE.title}
-          class="h-32 w-32 rounded-full border-4 border-[#ecc478] object-cover shadow-[0_0_0_4px_rgba(14,26,33,0.32),0_20px_35px_rgba(8,15,19,0.38)] dark:border-highlight-dark"
+          class="dark:border-highlight-dark h-32 w-32 rounded-full border-4 border-[#ecc478] object-cover shadow-[0_0_0_4px_rgba(14,26,33,0.32),0_20px_35px_rgba(8,15,19,0.38)]"
         />
       </a>
     </div>
   </div>
   <!-- Navigation bar -->
-  <div class="group/nav-rail relative overflow-hidden border-t border-[#849da5]/15 bg-[#f2f5f6]/60 shadow-[0_12px_24px_rgba(8,18,24,0.06)] backdrop-blur-md dark:border-[#1e333c]/90 dark:bg-[linear-gradient(90deg,rgba(10,19,23,0.94),rgba(13,25,31,0.9),rgba(10,19,23,0.94))] dark:shadow-[0_16px_34px_rgba(3,7,10,0.45)]">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 hidden dark:block">
-      <div class="absolute top-[-16%] right-[2%] h-20 w-64 bg-[radial-gradient(circle,rgba(217,156,67,0.11)_0%,rgba(217,156,67,0.045)_34%,rgba(217,156,67,0)_74%)] opacity-20 blur-2xl transition-opacity duration-250 group-hover/nav-rail:opacity-70 group-focus-within/nav-rail:opacity-70"></div>
-      <div class="absolute inset-y-0 right-[6%] w-36 bg-[linear-gradient(90deg,rgba(217,156,67,0),rgba(217,156,67,0.04),rgba(217,156,67,0))] opacity-12 blur-xl transition-opacity duration-250 group-hover/nav-rail:opacity-50 group-focus-within/nav-rail:opacity-50"></div>
-      <div class="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,rgba(70,196,190,0),rgba(70,196,190,0.2),rgba(217,156,67,0.18),rgba(70,196,190,0))] opacity-42 transition-opacity duration-250 group-hover/nav-rail:opacity-100 group-focus-within/nav-rail:opacity-100"></div>
+  <div
+    class="group/nav-rail relative overflow-hidden border-t border-[#849da5]/25 bg-[#f2f5f6]/82 shadow-[0_12px_24px_rgba(8,18,24,0.07)] backdrop-blur-md dark:border-[#1e333c]/90 dark:bg-[linear-gradient(90deg,rgba(10,19,23,0.94),rgba(13,25,31,0.9),rgba(10,19,23,0.94))] dark:shadow-[0_16px_34px_rgba(3,7,10,0.45)]"
+  >
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 dark:hidden"
+    >
+      <div
+        class="absolute inset-x-0 top-0 h-3.5 bg-[linear-gradient(to_bottom,rgba(10,20,26,0.10),rgba(242,245,246,0))]"
+      >
+      </div>
+      <div
+        class="absolute top-[-22%] right-[2%] h-20 w-72 bg-[radial-gradient(circle,rgba(217,156,67,0.14)_0%,rgba(217,156,67,0.05)_38%,rgba(217,156,67,0)_74%)] opacity-55 blur-xl transition-opacity duration-250 group-focus-within/nav-rail:opacity-90 group-hover/nav-rail:opacity-90"
+      >
+      </div>
+      <div
+        class="absolute inset-x-0 top-0 h-[2px] bg-[linear-gradient(90deg,rgba(217,156,67,0.08)_0%,rgba(217,156,67,0.48)_16%,rgba(70,196,190,0.38)_54%,rgba(217,156,67,0.52)_85%,rgba(217,156,67,0.08)_100%)] opacity-80 transition-opacity duration-250 group-focus-within/nav-rail:opacity-100 group-hover/nav-rail:opacity-100"
+      >
+      </div>
     </div>
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-x-[14%] -top-10 h-24 bg-[radial-gradient(ellipse_at_center,rgba(217,156,67,0.16)_0%,rgba(70,196,190,0.08)_38%,rgba(217,156,67,0)_76%)] opacity-0 blur-2xl transition-all duration-300 group-hover/nav-rail:translate-y-1 group-hover/nav-rail:opacity-55 group-focus-within/nav-rail:translate-y-1 group-focus-within/nav-rail:opacity-65 dark:bg-[radial-gradient(ellipse_at_center,rgba(70,196,190,0.2)_0%,rgba(217,156,67,0.11)_38%,rgba(70,196,190,0)_76%)]"
-    ></div>
-    <div class="container-base relative z-10 flex items-center justify-between py-4">
+      class="pointer-events-none absolute inset-0 hidden dark:block"
+    >
+      <div
+        class="absolute top-[-16%] right-[2%] h-20 w-64 bg-[radial-gradient(circle,rgba(217,156,67,0.11)_0%,rgba(217,156,67,0.045)_34%,rgba(217,156,67,0)_74%)] opacity-20 blur-2xl transition-opacity duration-250 group-focus-within/nav-rail:opacity-70 group-hover/nav-rail:opacity-70"
+      >
+      </div>
+      <div
+        class="absolute inset-y-0 right-[6%] w-36 bg-[linear-gradient(90deg,rgba(217,156,67,0),rgba(217,156,67,0.04),rgba(217,156,67,0))] opacity-12 blur-xl transition-opacity duration-250 group-focus-within/nav-rail:opacity-50 group-hover/nav-rail:opacity-50"
+      >
+      </div>
+      <div
+        class="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,rgba(70,196,190,0),rgba(70,196,190,0.2),rgba(217,156,67,0.18),rgba(70,196,190,0))] opacity-42 transition-opacity duration-250 group-focus-within/nav-rail:opacity-100 group-hover/nav-rail:opacity-100"
+      >
+      </div>
+    </div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-[14%] -top-10 h-24 bg-[radial-gradient(ellipse_at_center,rgba(217,156,67,0.16)_0%,rgba(70,196,190,0.08)_38%,rgba(217,156,67,0)_76%)] opacity-0 blur-2xl transition-all duration-300 group-focus-within/nav-rail:translate-y-1 group-focus-within/nav-rail:opacity-65 group-hover/nav-rail:translate-y-1 group-hover/nav-rail:opacity-55 dark:bg-[radial-gradient(ellipse_at_center,rgba(70,196,190,0.2)_0%,rgba(217,156,67,0.11)_38%,rgba(70,196,190,0)_76%)]"
+    >
+    </div>
+    <div
+      class="container-base relative z-10 flex items-center justify-between py-4"
+    >
       <div class="flex-1"></div>
 
       <!-- Mobile menu buttons -->
