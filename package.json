@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.13.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build --force",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "pnpm exec prettier . --write"
