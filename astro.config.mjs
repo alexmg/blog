@@ -9,6 +9,8 @@ import sitemap from "@astrojs/sitemap";
 import expressiveCode from "astro-expressive-code";
 import Icons from "unplugin-icons/vite";
 
+import mdx from "@astrojs/mdx";
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://alexmg.dev",
@@ -56,6 +58,7 @@ export default defineConfig({
         },
       },
     }),
+    mdx(),
   ],
   vite: {
     plugins: [

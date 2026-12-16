@@ -11,6 +11,8 @@
     "lint": "pnpm exec prettier . --write"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "@astrojs/mdx": "^8.2.0",
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.7",
     "@resvg/resvg-js": "^2.6.2",
