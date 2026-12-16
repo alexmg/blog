@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@plugin '@tailwindcss/typography';
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -48,24 +48,40 @@
   html::-webkit-scrollbar-thumb {
     border: 2px solid transparent;
     border-radius: 999px;
-    background: linear-gradient(180deg, rgba(217, 156, 67, 0.88), rgba(70, 196, 190, 0.72));
+    background: linear-gradient(
+      180deg,
+      rgba(217, 156, 67, 0.88),
+      rgba(70, 196, 190, 0.72)
+    );
     background-clip: padding-box;
     box-shadow: 0 0 10px rgba(217, 156, 67, 0.14);
   }
 
   html::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, rgba(236, 196, 120, 0.96), rgba(102, 214, 208, 0.84));
+    background: linear-gradient(
+      180deg,
+      rgba(236, 196, 120, 0.96),
+      rgba(102, 214, 208, 0.84)
+    );
     background-clip: padding-box;
   }
 
   html.dark::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, rgba(70, 196, 190, 0.92), rgba(217, 156, 67, 0.78));
+    background: linear-gradient(
+      180deg,
+      rgba(70, 196, 190, 0.92),
+      rgba(217, 156, 67, 0.78)
+    );
     background-clip: padding-box;
     box-shadow: 0 0 12px rgba(70, 196, 190, 0.14);
   }
 
   html.dark::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, rgba(102, 214, 208, 0.98), rgba(236, 196, 120, 0.86));
+    background: linear-gradient(
+      180deg,
+      rgba(102, 214, 208, 0.98),
+      rgba(236, 196, 120, 0.86)
+    );
     background-clip: padding-box;
   }
 
@@ -82,57 +98,12 @@
   }
 }
 
-.prose pre {
-  @apply rounded-lg border border-[#d6e0e4] bg-[#f5f8f9] p-4 dark:border-[#233a43] dark:bg-[#0d191f];
+.prose pre:not(.expressive-code pre) {
+  @apply rounded-xl border border-[#c5d4d9] bg-[#f6f9fa] p-4 dark:border-[#253d47] dark:bg-[#0b151b];
 }
 
-.prose :where(pre code) {
-  @apply text-[#2d4852] dark:text-[#b4c8ce];
-}
-
-.prose :where(code) {
-  &.language-javascript,
-  &.language-typescript,
-  &.language-jsx,
-  &.language-tsx,
-  &.language-css,
-  &.language-html,
-  &.language-bash,
-  &.language-shell,
-  &.language-json,
-  &.language-csharp,
-  &.language-python {
-    @apply block;
-  }
-}
-
-.prose code {
-  .hljs-keyword,
-  .hljs-literal,
-  .hljs-title {
-    @apply text-[#13696e] dark:text-[#5dc8c2];
-  }
-
-  .hljs-string {
-    @apply text-[#784b10] dark:text-[#ecc478];
-  }
-
-  .hljs-number {
-    @apply text-[#8f5c14] dark:text-[#e5b262];
-  }
-
-  .hljs-comment {
-    @apply text-[#56737e] dark:text-[#759099];
-  }
-
-  .hljs-function,
-  .hljs-attr {
-    @apply text-[#0d464a] dark:text-[#bcebe8];
-  }
-
-  .hljs-emphasis {
-    @apply italic text-[#4a6671] dark:text-[#829ca5];
-  }
+.prose :where(pre:not(.expressive-code pre) code) {
+  @apply text-[#162d35] dark:text-[#cad9de];
 }
 
 @theme inline {
@@ -165,7 +136,11 @@
     transform-origin: left center;
     opacity: 0;
     border-radius: 999px;
-    background: linear-gradient(90deg, rgba(217, 156, 67, 0.96), rgba(70, 196, 190, 0.8));
+    background: linear-gradient(
+      90deg,
+      rgba(217, 156, 67, 0.96),
+      rgba(70, 196, 190, 0.8)
+    );
     box-shadow: 0 0 12px rgba(217, 156, 67, 0.28);
     transition:
       transform 220ms ease-out,
@@ -180,7 +155,11 @@
   }
 
   .dark &::after {
-    background: linear-gradient(90deg, rgba(70, 196, 190, 0.95), rgba(217, 156, 67, 0.76));
+    background: linear-gradient(
+      90deg,
+      rgba(70, 196, 190, 0.95),
+      rgba(217, 156, 67, 0.76)
+    );
     box-shadow: 0 0 14px rgba(70, 196, 190, 0.24);
   }
 }
@@ -193,7 +172,12 @@
     position: absolute;
     inset: -1px;
     border-radius: inherit;
-    background: linear-gradient(120deg, rgba(255, 255, 255, 0) 18%, rgba(255, 255, 255, 0.34) 50%, rgba(255, 255, 255, 0) 82%);
+    background: linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0) 18%,
+      rgba(255, 255, 255, 0.34) 50%,
+      rgba(255, 255, 255, 0) 82%
+    );
     transform: translateX(-145%);
     opacity: 0;
     transition:
@@ -207,7 +191,11 @@
     position: absolute;
     inset: -1px;
     border-radius: inherit;
-    background: radial-gradient(circle at center, rgba(217, 156, 67, 0.12), rgba(217, 156, 67, 0) 68%);
+    background: radial-gradient(
+      circle at center,
+      rgba(217, 156, 67, 0.12),
+      rgba(217, 156, 67, 0) 68%
+    );
     opacity: 0;
     transform: scale(0.96);
     transition:
@@ -231,7 +219,11 @@
   }
 
   .dark &::after {
-    background: radial-gradient(circle at center, rgba(70, 196, 190, 0.14), rgba(70, 196, 190, 0) 70%);
+    background: radial-gradient(
+      circle at center,
+      rgba(70, 196, 190, 0.14),
+      rgba(70, 196, 190, 0) 70%
+    );
   }
 }
 
@@ -258,7 +250,7 @@
 }
 
 @utility bg-interactive {
-  @apply rounded-md border border-[#96aeb6]/45 bg-[#ebf0f2] text-[#162d35] transition-all duration-200 hover:border-highlight-light/70 hover:bg-[#e1e9ec] dark:border-[#2e4b55] dark:bg-[#132229] dark:text-[#bcd0d6] dark:hover:border-highlight-dark/70 dark:hover:bg-[#182c35];
+  @apply hover:border-highlight-light/70 dark:hover:border-highlight-dark/70 rounded-md border border-[#96aeb6]/45 bg-[#ebf0f2] text-[#162d35] transition-all duration-200 hover:bg-[#e1e9ec] dark:border-[#2e4b55] dark:bg-[#132229] dark:text-[#bcd0d6] dark:hover:bg-[#182c35];
 }
 
 @utility surface-panel {
@@ -266,15 +258,15 @@
 }
 
 @utility cyber-card {
-  @apply rounded-2xl border border-[#8ba3ab]/35 bg-white/75 p-5 shadow-[0_16px_36px_rgba(10,20,26,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-highlight-light/60 hover:shadow-[0_22px_42px_rgba(16,32,40,0.14)] dark:border-[#2a4550]/70 dark:bg-[#0e1a20]/80 dark:shadow-[0_18px_38px_rgba(3,7,10,0.48)] dark:hover:border-highlight-dark/65 dark:hover:shadow-[0_24px_46px_rgba(8,22,28,0.52)];
+  @apply hover:border-highlight-light/60 dark:hover:border-highlight-dark/65 rounded-2xl border border-[#8ba3ab]/35 bg-white/75 p-5 shadow-[0_16px_36px_rgba(10,20,26,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_42px_rgba(16,32,40,0.14)] dark:border-[#2a4550]/70 dark:bg-[#0e1a20]/80 dark:shadow-[0_18px_38px_rgba(3,7,10,0.48)] dark:hover:shadow-[0_24px_46px_rgba(8,22,28,0.52)];
 }
 
 @utility signal-chip {
-  @apply inline-flex items-center rounded-full border border-highlight-light/45 bg-[#f5ede0]/85 px-3 py-1 text-xs font-semibold tracking-wide text-[#865513] dark:border-highlight-dark/45 dark:bg-[#132c33]/85 dark:text-[#88d6d2];
+  @apply border-highlight-light/45 dark:border-highlight-dark/45 inline-flex items-center rounded-full border bg-[#f5ede0]/85 px-3 py-1 text-xs font-semibold tracking-wide text-[#865513] dark:bg-[#132c33]/85 dark:text-[#88d6d2];
 }
 
 @utility neon-outline-btn {
-  @apply inline-flex items-center rounded-lg border border-highlight-light/70 px-4 py-2 font-heading font-semibold tracking-wide text-[#865513] transition-all duration-200 hover:-translate-y-0.5 hover:bg-highlight-light/12 hover:text-[#6e450d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight-light/60 dark:border-highlight-dark/80 dark:text-[#88d6d2] dark:hover:bg-highlight-dark/12 dark:hover:text-[#bcebe8] dark:focus-visible:ring-highlight-dark/60;
+  @apply border-highlight-light/70 font-heading hover:bg-highlight-light/12 focus-visible:ring-highlight-light/60 dark:border-highlight-dark/80 dark:hover:bg-highlight-dark/12 dark:focus-visible:ring-highlight-dark/60 inline-flex items-center rounded-lg border px-4 py-2 font-semibold tracking-wide text-[#865513] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#6e450d] focus-visible:ring-2 focus-visible:outline-none dark:text-[#88d6d2] dark:hover:text-[#bcebe8];
 }
 
 @utility pagination-btn-base {
@@ -282,7 +274,7 @@
 }
 
 @utility pagination-btn-active {
-  @apply bg-highlight-light/15 text-[#865513] hover:bg-highlight-light/25 dark:bg-[#15313a] dark:text-[#88d6d2] dark:hover:bg-[#1a3e49];
+  @apply bg-highlight-light/15 hover:bg-highlight-light/25 text-[#865513] dark:bg-[#15313a] dark:text-[#88d6d2] dark:hover:bg-[#1a3e49];
 }
 
 @utility pagination-btn-hover {
@@ -297,7 +289,11 @@
   text-decoration: none;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  background-image: linear-gradient(90deg, rgba(217, 156, 67, 0.96), rgba(70, 196, 190, 0.8));
+  background-image: linear-gradient(
+    90deg,
+    rgba(217, 156, 67, 0.96),
+    rgba(70, 196, 190, 0.8)
+  );
   background-position: 0 calc(100% - 0.08em);
   background-repeat: no-repeat;
   background-size: 0 2px;
@@ -311,12 +307,16 @@
 
 .prose :where(a:not([class]):is(:hover, :focus-visible)) {
   background-size: 100% 2px;
-  text-shadow: 0 0 12px rgba(70, 196, 190, 0.10);
+  text-shadow: 0 0 12px rgba(70, 196, 190, 0.1);
   filter: drop-shadow(0 0 8px rgba(217, 156, 67, 0.14));
 }
 
 .dark .prose :where(a:not([class])) {
-  background-image: linear-gradient(90deg, rgba(70, 196, 190, 0.95), rgba(217, 156, 67, 0.76));
+  background-image: linear-gradient(
+    90deg,
+    rgba(70, 196, 190, 0.95),
+    rgba(217, 156, 67, 0.76)
+  );
 }
 
 .dark .prose :where(a:not([class]):is(:hover, :focus-visible)) {
@@ -324,29 +324,44 @@
   filter: drop-shadow(0 0 10px rgba(70, 196, 190, 0.14));
 }
 
-
 .prose :where(table) {
   width: 100%;
   overflow: hidden;
   border-collapse: collapse;
   border: 1px solid rgba(132, 157, 165, 0.38);
   border-radius: 1rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(235, 240, 242, 0.74));
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84),
+    rgba(235, 240, 242, 0.74)
+  );
   box-shadow: 0 18px 42px rgba(8, 18, 24, 0.08);
 }
 
 .dark .prose :where(table) {
   border-color: rgba(42, 69, 80, 0.74);
-  background: linear-gradient(180deg, rgba(13, 24, 30, 0.92), rgba(15, 29, 36, 0.84));
+  background: linear-gradient(
+    180deg,
+    rgba(13, 24, 30, 0.92),
+    rgba(15, 29, 36, 0.84)
+  );
   box-shadow: 0 20px 46px rgba(3, 7, 10, 0.38);
 }
 
 .prose :where(thead) {
-  background: linear-gradient(90deg, rgba(217, 156, 67, 0.12), rgba(70, 196, 190, 0.09));
+  background: linear-gradient(
+    90deg,
+    rgba(217, 156, 67, 0.12),
+    rgba(70, 196, 190, 0.09)
+  );
 }
 
 .dark .prose :where(thead) {
-  background: linear-gradient(90deg, rgba(70, 196, 190, 0.12), rgba(217, 156, 67, 0.08));
+  background: linear-gradient(
+    90deg,
+    rgba(70, 196, 190, 0.12),
+    rgba(217, 156, 67, 0.08)
+  );
 }
 
 .prose :where(th) {
@@ -470,4 +485,3 @@
     scroll-behavior: auto !important;
   }
 }
-
