@@ -1,0 +1,568 @@
+---
+// Interactive A2UI Surface Demo tailored to alexmg.dev (The Neon Field Manual)
+---
+
+<div class="not-prose surface-panel my-8 overflow-hidden p-0" data-surface-demo>
+  <!-- Top Bar -->
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#849da5]/30 bg-[#ebf0f2]/75 px-5 py-3.5 dark:border-[#253d47] dark:bg-[#0d171d]/90">
+    <div>
+      <div class="font-heading text-sm font-bold text-[#162d35] dark:text-[#deeced]">
+        Interactive A2UI Surface · Three Views, One Contract
+      </div>
+      <div class="text-xs text-[#4a6671] dark:text-[#829ca5]">
+        Edit the rendered surface below to see reactive <code>@path</code>{" "}
+        state, client <code>@checks</code>, and wire payloads stay in sync.
+      </div>
+    </div>
+
+    <div
+      class="inline-flex rounded-md border border-[#849da5]/40 bg-white/80 p-0.5 dark:border-[#2a4550] dark:bg-[#0a1216]"
+      role="tablist"
+      aria-label="A2UI representation"
+    >
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-sd-tab="express"
+        class="sd-tab rounded px-2.5 py-1 font-heading text-xs font-bold transition-colors"
+      >
+        Express DSL
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-sd-tab="csharp"
+        class="sd-tab rounded px-2.5 py-1 font-heading text-xs font-bold transition-colors"
+      >
+        C# Builder
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-sd-tab="json"
+        class="sd-tab rounded px-2.5 py-1 font-heading text-xs font-bold transition-colors"
+      >
+        Wire JSON
+      </button>
+    </div>
+  </div>
+
+  <!-- Body: Interactive Renderer + Code View -->
+  <div class="grid gap-0 md:grid-cols-12">
+    <!-- Left: Simulated Renderer -->
+    <div class="flex min-w-0 flex-col gap-4 border-b border-[#849da5]/30 p-5 md:col-span-5 md:border-r md:border-b-0 dark:border-[#253d47]">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-heading text-xs font-bold tracking-wider text-[#4a6671] uppercase dark:text-[#829ca5]">
+          Rendered Surface
+        </span>
+        <span class="signal-chip font-code text-[0.7rem] font-normal">
+          trip-summary
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-3.5 rounded-xl border border-[#849da5]/40 bg-[#f6f8f9] p-4 dark:border-[#2a4550] dark:bg-[#0b151a]">
+        <div class="flex flex-col gap-1">
+          <label
+            for="sd-dest"
+            class="flex items-center justify-between text-xs font-bold text-[#162d35] dark:text-[#cad9de]"
+          >
+            <span>Destination</span>
+            <code class="font-code text-[0.7rem] font-normal text-[#865513] dark:text-[#88d6d2]">
+              $/trip/destination
+            </code>
+          </label>
+          <input
+            id="sd-dest"
+            type="text"
+            value="Kyoto, Japan"
+            class="w-full rounded-md border border-[#849da5]/55 bg-white px-2.5 py-1.5 text-sm text-[#162d35] focus:border-highlight-light focus:ring-2 focus:ring-highlight-light/40 focus:outline-none dark:border-[#2e4b55] dark:bg-[#132229] dark:text-[#deeced] dark:focus:border-highlight-dark dark:focus:ring-highlight-dark/40"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label
+            for="sd-email"
+            class="flex items-center justify-between text-xs font-bold text-[#162d35] dark:text-[#cad9de]"
+          >
+            <span>Receipt Email</span>
+            <code class="font-code text-[0.7rem] font-normal text-[#865513] dark:text-[#88d6d2]">
+              $/trip/email
+            </code>
+          </label>
+          <input
+            id="sd-email"
+            type="email"
+            value="alex@alexmg.dev"
+            placeholder="Try clearing or breaking format..."
+            class="w-full rounded-md border border-[#849da5]/55 bg-white px-2.5 py-1.5 text-sm text-[#162d35] focus:border-highlight-light focus:ring-2 focus:ring-highlight-light/40 focus:outline-none dark:border-[#2e4b55] dark:bg-[#132229] dark:text-[#deeced] dark:focus:border-highlight-dark dark:focus:ring-highlight-dark/40"
+          />
+          <span
+            id="sd-check-msg"
+            aria-live="polite"
+            class="font-code text-[0.72rem] text-[#13696e] dark:text-[#66d6d0]"
+          >
+            ✓ @checks[required, email]: Valid
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label
+            for="sd-travelers"
+            class="flex items-center justify-between text-xs font-bold text-[#162d35] dark:text-[#cad9de]"
+          >
+            <span>Travelers</span>
+            <span
+              id="sd-travelers-val"
+              class="font-code text-xs text-[#865513] dark:text-[#ecc478]"
+            >
+              2 guests
+            </span>
+          </label>
+          <input
+            id="sd-travelers"
+            type="range"
+            min="1"
+            max="6"
+            value="2"
+            class="w-full accent-[#d99c43] dark:accent-[#46c4be]"
+          />
+        </div>
+
+        <div class="flex items-center justify-between gap-2 border-t border-[#849da5]/25 pt-3 dark:border-[#253d47]">
+          <div class="text-xs text-[#4a6671] dark:text-[#829ca5]">
+            Total:{" "}
+            <strong
+              id="sd-total"
+              class="text-sm text-[#162d35] dark:text-[#deeced]"
+            >
+              $2,900
+            </strong>
+          </div>
+          <button
+            id="sd-confirm"
+            type="button"
+            class="neon-outline-btn cyber-scanner px-3 py-1.5 text-xs disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Confirm Itinerary
+          </button>
+        </div>
+      </div>
+
+      <!-- Dispatched Event Inspector -->
+      <div class="rounded-lg border border-[#849da5]/35 bg-[#e0e8eb]/65 p-3 dark:border-[#253d47] dark:bg-[#081015]">
+        <div class="mb-1.5 flex items-center justify-between font-heading text-[0.7rem] font-bold tracking-wider text-[#4a6671] uppercase dark:text-[#829ca5]">
+          <span>Client → .NET Event</span>
+          <span
+            id="sd-event-status"
+            class="font-code text-[0.68rem] font-normal text-[#865513] dark:text-[#46c4be]"
+          >
+            Click Confirm
+          </span>
+        </div>
+        <pre
+          id="sd-event-out"
+          class="m-0 overflow-x-auto font-code text-[0.72rem] leading-snug break-words whitespace-pre-wrap text-[#162d35] dark:text-[#a8bfc6]"
+        >Click "Confirm Itinerary" to emit a v1.0 action event.</pre>
+      </div>
+    </div>
+
+    <!-- Right: Synchronized Source View -->
+    <div class="flex min-h-0 min-w-0 flex-col bg-[#f6f9fa] md:col-span-7 dark:bg-[#0b151b]">
+      <div class="flex shrink-0 items-center justify-between gap-2 border-b border-[#c5d4d9] bg-[#ebf0f2] px-4 py-2 font-code text-[0.72rem] text-[#4a6671] dark:border-[#253d47] dark:bg-[#0f1d24] dark:text-[#829ca5]">
+        <span id="sd-source-label">
+          Express DSL · &lt;a2ui&gt;…&lt;/a2ui&gt;
+        </span>
+        <span
+          id="sd-source-badge"
+          class="font-bold text-[#865513] dark:text-[#46c4be]"
+        >
+          ~115 tokens
+        </span>
+      </div>
+      <div class="relative flex-1 md:min-h-0">
+        <pre class="m-0 max-h-[395px] overflow-auto p-4 font-code text-[0.8rem] leading-relaxed text-[#162d35] md:absolute md:inset-0 md:max-h-none dark:text-[#cad9de]"><code id="sd-source-code"></code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .sd-tab {
+    color: #4a6671;
+  }
+  .sd-tab:hover {
+    color: #162d35;
+  }
+  .sd-tab[aria-selected="true"] {
+    background: #f5ede0;
+    color: #865513;
+  }
+  :global(.dark) .sd-tab {
+    color: #829ca5;
+  }
+  :global(.dark) .sd-tab:hover {
+    color: #deeced;
+  }
+  :global(.dark) .sd-tab[aria-selected="true"] {
+    background: #132c33;
+    color: #88d6d2;
+  }
+
+  /* Synchronized Neon Field Manual Syntax Tokens (matching src/themes/neon-field-*.json) */
+  :global(.nf-kw) {
+    color: #0f6b70;
+  }
+  :global(.nf-type) {
+    color: #1b5e85;
+  }
+  :global(.nf-fn) {
+    color: #8c560d;
+  }
+  :global(.nf-str) {
+    color: #256b47;
+  }
+  :global(.nf-num) {
+    color: #a64d14;
+  }
+  :global(.nf-prop) {
+    color: #13696e;
+  }
+  :global(.nf-cmt) {
+    color: #536f7a;
+    font-style: italic;
+  }
+
+  :global(.dark .nf-kw) {
+    color: #46c4be;
+  }
+  :global(.dark .nf-type) {
+    color: #7ecfe0;
+  }
+  :global(.dark .nf-fn) {
+    color: #ecc478;
+  }
+  :global(.dark .nf-str) {
+    color: #8fd4a4;
+  }
+  :global(.dark .nf-num) {
+    color: #e89c54;
+  }
+  :global(.dark .nf-prop) {
+    color: #88d6d2;
+  }
+  :global(.dark .nf-cmt) {
+    color: #6d8c96;
+    font-style: italic;
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.querySelector("[data-surface-demo]");
+    if (!root) return;
+
+    const tabs = root.querySelectorAll<HTMLButtonElement>("[data-sd-tab]");
+    const destEl = root.querySelector<HTMLInputElement>("#sd-dest");
+    const emailEl = root.querySelector<HTMLInputElement>("#sd-email");
+    const travEl = root.querySelector<HTMLInputElement>("#sd-travelers");
+    const travValEl = root.querySelector<HTMLElement>("#sd-travelers-val");
+    const totalEl = root.querySelector<HTMLElement>("#sd-total");
+    const checkMsgEl = root.querySelector<HTMLElement>("#sd-check-msg");
+    const confirmBtn = root.querySelector<HTMLButtonElement>("#sd-confirm");
+    const eventOut = root.querySelector<HTMLElement>("#sd-event-out");
+    const eventStatus = root.querySelector<HTMLElement>("#sd-event-status");
+    const sourceLabel = root.querySelector<HTMLElement>("#sd-source-label");
+    const sourceBadge = root.querySelector<HTMLElement>("#sd-source-badge");
+    const sourceCode = root.querySelector<HTMLElement>("#sd-source-code");
+
+    let activeView = "express";
+    const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function esc(str: string) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function hlJson(json: string) {
+      return esc(json).replace(
+        /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?)/g,
+        (m, str, colon, bool, num) => {
+          if (str && colon)
+            return `<span class="nf-prop">${str}</span>${colon}`;
+          if (str) return `<span class="nf-str">${str}</span>`;
+          if (bool) return `<span class="nf-num">${bool}</span>`;
+          if (num) return `<span class="nf-num">${num}</span>`;
+          return m;
+        },
+      );
+    }
+
+    function readState() {
+      const destination = destEl?.value.trim() || "Kyoto, Japan";
+      const email = emailEl?.value.trim() || "";
+      const travelers = Number(travEl?.value || 2);
+      const total = travelers * 1450;
+      const valid = email.length > 0 && emailRx.test(email);
+      return { destination, email, travelers, total, valid };
+    }
+
+    function renderSource() {
+      if (!sourceCode || !sourceLabel || !sourceBadge) return;
+      const s = readState();
+
+      if (activeView === "express") {
+        sourceLabel.textContent = "Express DSL · Compact LLM syntax (<a2ui>)";
+        sourceBadge.textContent = "Default · Low tokens";
+        sourceCode.innerHTML = [
+          `<span class="nf-kw">&lt;a2ui&gt;</span>`,
+          `<span class="nf-fn">surface</span>(<span class="nf-str">"trip-summary"</span>)`,
+          ``,
+          `<span class="nf-prop">$/trip/destination</span> = <span class="nf-str">${esc(JSON.stringify(s.destination))}</span>`,
+          `<span class="nf-prop">$/trip/email</span> = <span class="nf-str">${esc(JSON.stringify(s.email))}</span>`,
+          `<span class="nf-prop">$/trip/travelers</span> = <span class="nf-num">${s.travelers}</span>`,
+          `<span class="nf-prop">$/trip/total</span> = <span class="nf-str">"$${s.total.toLocaleString()}"</span>`,
+          ``,
+          `root = <span class="nf-type">Card</span>(`,
+          `  <span class="nf-type">Column</span>([`,
+          `    <span class="nf-type">Text</span>(<span class="nf-prop">$/trip/destination</span>, <span class="nf-prop">variant</span>=<span class="nf-str">"body"</span>),`,
+          `    <span class="nf-type">TextField</span>(`,
+          `      <span class="nf-str">"Receipt Email"</span>,`,
+          `      <span class="nf-num">?required</span>(<span class="nf-str">"Email is required"</span>),`,
+          `      <span class="nf-num">?email</span>(<span class="nf-str">"Enter a valid email"</span>),`,
+          `      <span class="nf-prop">value</span>=<span class="nf-prop">$/trip/email</span>`,
+          `    ),`,
+          `    <span class="nf-type">Slider</span>(<span class="nf-prop">min</span>=<span class="nf-num">1</span>, <span class="nf-prop">max</span>=<span class="nf-num">6</span>, <span class="nf-prop">value</span>=<span class="nf-prop">$/trip/travelers</span>),`,
+          `    <span class="nf-type">Row</span>([`,
+          `      <span class="nf-type">Text</span>(<span class="nf-fn">formatString</span>(<span class="nf-str">"Total: \${/trip/total}"</span>)),`,
+          `      <span class="nf-type">Button</span>(`,
+          `        <span class="nf-type">Text</span>(<span class="nf-str">"Confirm Itinerary"</span>),`,
+          `        <span class="nf-prop">variant</span>=<span class="nf-str">"primary"</span>,`,
+          `        <span class="nf-prop">action</span>=<span class="nf-fn">Event</span>(<span class="nf-str">"confirm_trip"</span>, {`,
+          `          <span class="nf-prop">destination</span>: <span class="nf-prop">$/trip/destination</span>,`,
+          `          <span class="nf-prop">email</span>: <span class="nf-prop">$/trip/email</span>,`,
+          `          <span class="nf-prop">travelers</span>: <span class="nf-prop">$/trip/travelers</span>`,
+          `        }, <span class="nf-prop">userMessage</span>=<span class="nf-str">"Confirming trip itinerary"</span>)`,
+          `      )`,
+          `    ], <span class="nf-prop">justify</span>=<span class="nf-str">"spaceBetween"</span>)`,
+          `  ])`,
+          `)`,
+          `<span class="nf-kw">&lt;/a2ui&gt;</span>`,
+        ].join("\n");
+        return;
+      }
+
+      if (activeView === "csharp") {
+        sourceLabel.textContent = "Surfacekraft.A2ui.AgentSdk.Builder.V10";
+        sourceBadge.textContent = "Strongly-typed · Native AOT";
+        sourceCode.innerHTML = [
+          `<span class="nf-kw">using</span> Surfacekraft.A2ui.AgentSdk.Builder;`,
+          `<span class="nf-kw">using</span> Surfacekraft.A2ui.AgentSdk.Builder.V10;`,
+          ``,
+          `<span class="nf-kw">var</span> root = <span class="nf-kw">new</span> <span class="nf-type">Card</span>(`,
+          `    <span class="nf-kw">new</span> <span class="nf-type">Column</span>([`,
+          `        <span class="nf-kw">new</span> <span class="nf-type">Text</span>(<span class="nf-kw">new</span> <span class="nf-type">DataBinding</span>(<span class="nf-str">"/trip/destination"</span>), <span class="nf-prop">variant</span>: <span class="nf-type">TextVariant</span>.Body),`,
+          `        <span class="nf-kw">new</span> <span class="nf-type">TextField</span>(`,
+          `            <span class="nf-prop">label</span>: <span class="nf-str">"Receipt Email"</span>,`,
+          `            <span class="nf-prop">value</span>: <span class="nf-kw">new</span> <span class="nf-type">DataBinding</span>(<span class="nf-str">"/trip/email"</span>),`,
+          `            <span class="nf-prop">checks</span>: [`,
+          `                <span class="nf-kw">new</span> <span class="nf-type">CheckRule</span>(<span class="nf-kw">new</span> <span class="nf-type">Required</span>(<span class="nf-kw">new</span> <span class="nf-type">DataBinding</span>(<span class="nf-str">"/trip/email"</span>)), <span class="nf-str">"Email is required"</span>),`,
+          `                <span class="nf-kw">new</span> <span class="nf-type">CheckRule</span>(<span class="nf-kw">new</span> <span class="nf-type">Email</span>(<span class="nf-kw">new</span> <span class="nf-type">DataBinding</span>(<span class="nf-str">"/trip/email"</span>)), <span class="nf-str">"Enter a valid email"</span>),`,
+          `            ]),`,
+          `        <span class="nf-kw">new</span> <span class="nf-type">Slider</span>(<span class="nf-prop">min</span>: <span class="nf-num">1</span>, <span class="nf-prop">max</span>: <span class="nf-num">6</span>, <span class="nf-prop">value</span>: <span class="nf-kw">new</span> <span class="nf-type">DataBinding</span>(<span class="nf-str">"/trip/travelers"</span>)),`,
+          `        <span class="nf-kw">new</span> <span class="nf-type">Row</span>([`,
+          `            <span class="nf-kw">new</span> <span class="nf-type">Text</span>(<span class="nf-kw">new</span> <span class="nf-type">FormatString</span>(<span class="nf-str">"Total: \${/trip/total}"</span>)),`,
+          `            <span class="nf-kw">new</span> <span class="nf-type">Button</span>(`,
+          `                <span class="nf-prop">child</span>: <span class="nf-kw">new</span> <span class="nf-type">Text</span>(<span class="nf-str">"Confirm Itinerary"</span>),`,
+          `                <span class="nf-prop">variant</span>: <span class="nf-type">ButtonVariant</span>.Primary,`,
+          `                <span class="nf-prop">action</span>: <span class="nf-type">A2uiAction</span>.<span class="nf-fn">FromEvent</span>(<span class="nf-kw">new</span> <span class="nf-type">ActionEvent</span>(`,
+          `                    <span class="nf-str">"confirm_trip"</span>,`,
+          `                    <span class="nf-prop">context</span>: <span class="nf-kw">new</span> <span class="nf-type">Dictionary</span>&lt;<span class="nf-kw">string</span>, <span class="nf-type">DynamicValue</span>&gt; {`,
+          `                        [<span class="nf-str">"destination"</span>] = <span class="nf-kw">new</span> <span class="nf-type">DataBinding</span>(<span class="nf-str">"/trip/destination"</span>),`,
+          `                        [<span class="nf-str">"email"</span>]       = <span class="nf-kw">new</span> <span class="nf-type">DataBinding</span>(<span class="nf-str">"/trip/email"</span>),`,
+          `                        [<span class="nf-str">"travelers"</span>]   = <span class="nf-kw">new</span> <span class="nf-type">DataBinding</span>(<span class="nf-str">"/trip/travelers"</span>),`,
+          `                    },`,
+          `                    <span class="nf-prop">userMessage</span>: <span class="nf-str">"Confirming trip itinerary"</span>))),`,
+          `        ], <span class="nf-prop">justify</span>: <span class="nf-type">Justify</span>.SpaceBetween),`,
+          `    ]),`,
+          `    <span class="nf-prop">id</span>: <span class="nf-str">"root"</span>);`,
+          ``,
+          `<span class="nf-type">List</span>&lt;<span class="nf-type">JsonObject</span>&gt; flat = <span class="nf-type">ComponentTreeFlattener</span>.<span class="nf-fn">Flatten</span>(root);`,
+        ].join("\n");
+        return;
+      }
+
+      sourceLabel.textContent = "Compiled A2UI v1.0 Wire JSON (flat graph)";
+      sourceBadge.textContent = "3 envelopes · 9 nodes";
+      const wire = [
+        {
+          version: "1.0",
+          createSurface: {
+            surfaceId: "trip-summary",
+            catalogId:
+              "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+          },
+        },
+        {
+          version: "1.0",
+          updateDataModel: {
+            surfaceId: "trip-summary",
+            path: "/trip",
+            value: {
+              destination: s.destination,
+              email: s.email,
+              travelers: s.travelers,
+              total: `$${s.total.toLocaleString()}`,
+            },
+          },
+        },
+        {
+          version: "1.0",
+          updateComponents: {
+            surfaceId: "trip-summary",
+            components: [
+              {
+                id: "c1",
+                component: "Text",
+                text: { "@path": "/trip/destination" },
+                variant: "body",
+              },
+              {
+                id: "c2",
+                component: "TextField",
+                label: "Receipt Email",
+                value: { "@path": "/trip/email" },
+                "@checks": [
+                  {
+                    "@call": "required",
+                    args: { value: { "@path": "/trip/email" } },
+                    message: "Email is required",
+                  },
+                  {
+                    "@call": "email",
+                    args: { value: { "@path": "/trip/email" } },
+                    message: "Enter a valid email",
+                  },
+                ],
+              },
+              {
+                id: "c3",
+                component: "Slider",
+                min: 1,
+                max: 6,
+                value: { "@path": "/trip/travelers" },
+              },
+              {
+                id: "c4",
+                component: "Text",
+                text: {
+                  "@call": "formatString",
+                  args: { value: "Total: ${/trip/total}" },
+                },
+              },
+              { id: "c5", component: "Text", text: "Confirm Itinerary" },
+              {
+                id: "c6",
+                component: "Button",
+                child: "c5",
+                variant: "primary",
+                action: {
+                  event: {
+                    name: "confirm_trip",
+                    context: {
+                      destination: { "@path": "/trip/destination" },
+                      email: { "@path": "/trip/email" },
+                      travelers: { "@path": "/trip/travelers" },
+                    },
+                    userMessage: "Confirming trip itinerary",
+                  },
+                },
+              },
+              {
+                id: "c7",
+                component: "Row",
+                children: ["c4", "c6"],
+                justify: "spaceBetween",
+              },
+              {
+                id: "c8",
+                component: "Column",
+                children: ["c1", "c2", "c3", "c7"],
+              },
+              { id: "root", component: "Card", child: "c8" },
+            ],
+          },
+        },
+      ];
+      sourceCode.innerHTML = hlJson(JSON.stringify(wire, null, 2));
+    }
+
+    function updateAll() {
+      const s = readState();
+      if (travValEl)
+        travValEl.textContent = `${s.travelers} ${s.travelers === 1 ? "guest" : "guests"}`;
+      if (totalEl) totalEl.textContent = `$${s.total.toLocaleString()}`;
+      if (confirmBtn) confirmBtn.disabled = !s.valid;
+
+      if (checkMsgEl) {
+        if (!s.email) {
+          checkMsgEl.textContent = "✗ @checks[required]: Email is required";
+          checkMsgEl.className =
+            "font-code text-[0.72rem] text-[#b91c1c] dark:text-[#fb7185]";
+        } else if (!s.valid) {
+          checkMsgEl.textContent = "✗ @checks[email]: Enter a valid email";
+          checkMsgEl.className =
+            "font-code text-[0.72rem] text-[#b91c1c] dark:text-[#fb7185]";
+        } else {
+          checkMsgEl.textContent =
+            "✓ @checks[required, email]: Valid (client-side)";
+          checkMsgEl.className =
+            "font-code text-[0.72rem] text-[#13696e] dark:text-[#66d6d0]";
+        }
+      }
+      renderSource();
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeView = btn.dataset.sdTab || "express";
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t === btn)));
+        renderSource();
+      });
+    });
+
+    [destEl, emailEl, travEl].forEach((el) =>
+      el?.addEventListener("input", updateAll),
+    );
+
+    confirmBtn?.addEventListener("click", () => {
+      const s = readState();
+      if (!s.valid || !eventOut || !eventStatus) return;
+      eventOut.textContent = JSON.stringify(
+        {
+          version: "1.0",
+          action: {
+            surfaceId: "trip-summary",
+            sourceComponentId: "c6",
+            name: "confirm_trip",
+            userMessage: "Confirming trip itinerary",
+            context: {
+              destination: s.destination,
+              email: s.email,
+              travelers: s.travelers,
+            },
+          },
+        },
+        null,
+        2,
+      );
+      eventStatus.textContent = "Dispatched";
+    });
+
+    updateAll();
+  })();
+</script>

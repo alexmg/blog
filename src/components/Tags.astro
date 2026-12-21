@@ -6,20 +6,20 @@ interface Props {
 const { tags } = Astro.props;
 ---
 
-{
-  tags && tags.length > 0 && (
-    <>
-      <span class="mx-2">•</span>
-      <div class="flex flex-wrap gap-2">
-        {tags.map((t) => (
-          <a
-            href={`/tags/${t}`}
-            class="rounded-full border border-[#d99c43]/45 bg-[#f5ede0]/75 px-2.5 py-1 text-xs font-semibold tracking-wide text-[#865513] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#efe0c7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d99c43]/70 dark:border-[#46c4be]/45 dark:bg-[#132c33]/80 dark:text-[#88d6d2] dark:hover:bg-[#183842] dark:focus-visible:ring-[#46c4be]/70"
-          >
-            {t}
-          </a>
-        ))}
-      </div>
-    </>
-  )
-}
+{tags && tags.length > 0 && (
+  <>
+    <span class="hidden sm:inline" aria-hidden="true">
+      •
+    </span>
+    <div class="flex flex-wrap gap-2">
+      {tags.map((t) => (
+        <a
+          href={`/tags/${t}`}
+          class="rounded-full border border-[#d99c43]/45 bg-[#f5ede0]/75 px-2.5 py-1 text-xs font-semibold tracking-wide text-[#865513] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#efe0c7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d99c43]/70 dark:border-[#46c4be]/45 dark:bg-[#132c33]/80 dark:text-[#88d6d2] dark:hover:bg-[#183842] dark:focus-visible:ring-[#46c4be]/70"
+        >
+          {t}
+        </a>
+      ))}
+    </div>
+  </>
+)}

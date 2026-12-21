@@ -1,0 +1,29 @@
+---
+interface Props {
+  title?: string;
+  tone?: "signal" | "note" | "warning";
+}
+
+const { title = "Note", tone = "signal" } = Astro.props;
+
+const badgeStyles = {
+  signal:
+    "border-highlight-light/45 bg-[#f5ede0]/90 text-[#865513] dark:border-highlight-dark/45 dark:bg-[#132c33]/90 dark:text-[#88d6d2]",
+  note: "border-[#849da5]/45 bg-[#ebf0f2] text-[#162d35] dark:border-[#2a4550] dark:bg-[#132229] dark:text-[#cad9de]",
+  warning:
+    "border-[#d99c43]/65 bg-[#f5ede0] text-[#784b10] dark:border-[#d99c43]/55 dark:bg-[#2a2114] dark:text-[#ecc478]",
+}[tone];
+---
+
+<aside class="not-prose surface-panel my-6 p-5" aria-label={title}>
+  <div class="mb-2.5 flex items-center gap-2">
+    <span
+      class={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-heading text-xs font-bold tracking-wider uppercase ${badgeStyles}`}
+    >
+      {title}
+    </span>
+  </div>
+  <div class="text-[0.95rem] leading-relaxed text-[#2d4852] dark:text-[#a8bfc6] [&_a]:font-semibold [&_a]:text-[#13696e] [&_a]:underline-offset-2 hover:[&_a]:underline dark:[&_a]:text-[#5dc8c2] [&_code]:rounded [&_code]:bg-[#e0e8eb] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-code [&_code]:text-xs [&_code]:text-[#162d35] dark:[&_code]:bg-[#14252d] dark:[&_code]:text-[#96cfcc] [&_p+p]:mt-2.5 [&_strong]:font-bold [&_strong]:text-[#162d35] dark:[&_strong]:text-[#deeced]">
+    <slot />
+  </div>
+</aside>

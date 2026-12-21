@@ -1,0 +1,586 @@
+---
+// Interactive 7-Package Surfacekraft Architecture Diagram for alexmg.dev
+---
+
+<div class="not-prose surface-panel my-8 overflow-hidden p-0" data-pkg-arch>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#849da5]/30 bg-[#ebf0f2]/75 px-5 py-3 dark:border-[#253d47] dark:bg-[#0d171d]/90">
+    <span class="font-heading text-sm font-bold text-[#162d35] dark:text-[#deeced]">
+      Surfacekraft Package Dependency Graph
+    </span>
+    <span class="font-code text-xs text-[#4a6671] dark:text-[#829ca5]">
+      Click any package to inspect dependencies &amp; role
+    </span>
+  </div>
+
+  <div class="p-4 sm:p-5">
+    <svg
+      viewBox="0 0 760 436"
+      class="h-auto w-full"
+      role="img"
+      aria-label="Surfacekraft 7-package dependency architecture diagram"
+    >
+      <defs>
+        <marker
+          id="sk-arrow"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" class="sk-arrow-fill" />
+        </marker>
+        <marker
+          id="sk-arrow-dash"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M 0 1.5 L 9 5 L 0 8.5 z" class="sk-arrow-accent" />
+        </marker>
+      </defs>
+
+      <!-- Layer labels -->
+      <text x="14" y="20" class="sk-lane">
+        Compile-Time Codegen
+      </text>
+      <text x="14" y="130" class="sk-lane">
+        Core Protocol Engine
+      </text>
+      <text x="14" y="242" class="sk-lane">
+        Protocol &amp; AI Middleware
+      </text>
+      <text x="14" y="354" class="sk-lane">
+        Orchestration &amp; Web Hosting
+      </text>
+
+      <!-- Dividers -->
+      <line x1="12" y1="108" x2="748" y2="108" class="sk-divider" />
+      <line x1="12" y1="220" x2="748" y2="220" class="sk-divider" />
+      <line x1="12" y1="332" x2="748" y2="332" class="sk-divider" />
+
+      <!-- Edges -->
+      <path
+        d="M 380 88 L 380 136"
+        class="sk-edge-dashed"
+        marker-end="url(#sk-arrow-dash)"
+      />
+      <text x="392" y="117" class="sk-edge-note">
+        generates builders targeting
+      </text>
+
+      <path
+        d="M 275 204 L 168 252"
+        class="sk-edge"
+        marker-end="url(#sk-arrow)"
+      />
+      <path
+        d="M 485 204 L 560 252"
+        class="sk-edge"
+        marker-end="url(#sk-arrow)"
+      />
+      <path
+        d="M 168 314 L 168 364"
+        class="sk-edge"
+        marker-end="url(#sk-arrow)"
+      />
+      <path
+        d="M 505 314 L 442 364"
+        class="sk-edge"
+        marker-end="url(#sk-arrow)"
+      />
+      <path
+        d="M 538 394 L 570 394"
+        class="sk-edge"
+        marker-end="url(#sk-arrow)"
+      />
+
+      <!-- Node 1: SourceGenerator -->
+      <g
+        class="sk-node"
+        data-pkg="source-generator"
+        tabindex="0"
+        role="button"
+        aria-pressed="false"
+        aria-label="Surfacekraft.A2ui.SourceGenerator"
+      >
+        <rect x="170" y="30" width="420" height="58" rx="10" class="sk-box" />
+        <text x="186" y="54" class="sk-title">
+          Surfacekraft.A2ui.SourceGenerator
+        </text>
+        <text x="574" y="53" text-anchor="end" class="sk-tfm">
+          netstandard2.0
+        </text>
+        <text x="186" y="74" class="sk-sub">
+          Incremental Roslyn generator · catalog.json → C#
+        </text>
+      </g>
+
+      <!-- Node 2: AgentSdk -->
+      <g
+        class="sk-node"
+        data-pkg="agent-sdk"
+        tabindex="0"
+        role="button"
+        aria-pressed="true"
+        aria-label="Surfacekraft.A2ui.AgentSdk"
+      >
+        <rect x="130" y="140" width="500" height="64" rx="10" class="sk-box" />
+        <text x="148" y="165" class="sk-title">
+          Surfacekraft.A2ui.AgentSdk
+        </text>
+        <text x="614" y="164" text-anchor="end" class="sk-tfm">
+          net10.0 · AOT
+        </text>
+        <text x="148" y="186" class="sk-sub">
+          Catalogs · Express &amp; DirectJson · Streaming · Validator · Builders
+          · Macros · RPC
+        </text>
+      </g>
+
+      <!-- Node 3: A2a -->
+      <g
+        class="sk-node"
+        data-pkg="a2a"
+        tabindex="0"
+        role="button"
+        aria-pressed="false"
+        aria-label="Surfacekraft.A2ui.AgentSdk.A2a"
+      >
+        <rect x="24" y="256" width="288" height="58" rx="10" class="sk-box" />
+        <text x="40" y="280" class="sk-title">
+          ...AgentSdk.A2a
+        </text>
+        <text x="296" y="279" text-anchor="end" class="sk-tfm">
+          net10.0
+        </text>
+        <text x="40" y="300" class="sk-sub">
+          A2A negotiation · MIME · A2uiDataPart
+        </text>
+      </g>
+
+      <!-- Node 4: Extensions.AI -->
+      <g
+        class="sk-node"
+        data-pkg="extensions-ai"
+        tabindex="0"
+        role="button"
+        aria-pressed="false"
+        aria-label="Surfacekraft.A2ui.Extensions.AI"
+      >
+        <rect x="372" y="256" width="364" height="58" rx="10" class="sk-box" />
+        <text x="388" y="280" class="sk-title">
+          Surfacekraft.A2ui.Extensions.AI
+        </text>
+        <text x="720" y="279" text-anchor="end" class="sk-tfm">
+          net10.0
+        </text>
+        <text x="388" y="300" class="sk-sub">
+          IChatClient .UseA2ui() · Retries · Fallback
+        </text>
+      </g>
+
+      <!-- Node 5: AgentFramework -->
+      <g
+        class="sk-node"
+        data-pkg="agent-framework"
+        tabindex="0"
+        role="button"
+        aria-pressed="false"
+        aria-label="Surfacekraft.A2ui.AgentSdk.AgentFramework"
+      >
+        <rect x="24" y="366" width="288" height="58" rx="10" class="sk-box" />
+        <text x="40" y="390" class="sk-title">
+          ...AgentSdk.AgentFramework
+        </text>
+        <text x="296" y="389" text-anchor="end" class="sk-tfm">
+          net10.0
+        </text>
+        <text x="40" y="410" class="sk-sub">
+          AgentBuilder · Toolset · SubagentMap
+        </text>
+      </g>
+
+      <!-- Node 6: Hosting.AgUi -->
+      <g
+        class="sk-node"
+        data-pkg="hosting-agui"
+        tabindex="0"
+        role="button"
+        aria-pressed="false"
+        aria-label="Surfacekraft.A2ui.Hosting.AgUi"
+      >
+        <rect x="342" y="366" width="196" height="58" rx="10" class="sk-box" />
+        <text x="356" y="390" class="sk-title">
+          ...Hosting.AgUi
+        </text>
+        <text x="524" y="389" text-anchor="end" class="sk-tfm">
+          net10.0
+        </text>
+        <text x="356" y="410" class="sk-sub">
+          SSE Snapshot / Delta
+        </text>
+      </g>
+
+      <!-- Node 7: Hosting.CopilotKit -->
+      <g
+        class="sk-node"
+        data-pkg="hosting-copilotkit"
+        tabindex="0"
+        role="button"
+        aria-pressed="false"
+        aria-label="Surfacekraft.A2ui.Hosting.CopilotKit"
+      >
+        <rect x="572" y="366" width="164" height="58" rx="10" class="sk-box" />
+        <text x="586" y="390" class="sk-title">
+          ...CopilotKit
+        </text>
+        <text x="724" y="389" text-anchor="end" class="sk-tfm">
+          net10.0
+        </text>
+        <text x="586" y="410" class="sk-sub">
+          Runtime v2 Host
+        </text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Inspector Footer -->
+  <div
+    class="border-t border-[#849da5]/30 bg-[#f6f8f9] p-5 dark:border-[#253d47] dark:bg-[#0b151a]"
+    aria-live="polite"
+  >
+    <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div
+          id="pa-layer"
+          class="font-heading text-[0.7rem] font-bold tracking-wider text-[#865513] uppercase dark:text-[#46c4be]"
+        >
+          Core Protocol Layer
+        </div>
+        <div
+          id="pa-name"
+          class="font-code text-base font-bold text-[#162d35] dark:text-[#deeced]"
+        >
+          Surfacekraft.A2ui.AgentSdk
+        </div>
+      </div>
+      <div id="pa-meta" class="flex flex-wrap gap-1.5"></div>
+    </div>
+
+    <p
+      id="pa-desc"
+      class="mb-3 text-sm leading-relaxed text-[#2d4852] dark:text-[#a8bfc6]"
+    ></p>
+
+    <div class="grid gap-3 sm:grid-cols-2">
+      <div>
+        <div class="mb-1 font-heading text-[0.68rem] font-bold tracking-wider text-[#4a6671] uppercase dark:text-[#829ca5]">
+          Main Types
+        </div>
+        <div id="pa-types" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div>
+        <div class="mb-1 font-heading text-[0.68rem] font-bold tracking-wider text-[#4a6671] uppercase dark:text-[#829ca5]">
+          Dependencies
+        </div>
+        <div id="pa-deps" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .sk-lane {
+    fill: #4a6671;
+    font-family: var(--font-heading);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .sk-divider {
+    stroke: rgba(132, 157, 165, 0.35);
+    stroke-dasharray: 3 4;
+  }
+  .sk-edge {
+    fill: none;
+    stroke: #849da5;
+    stroke-width: 1.5;
+  }
+  .sk-edge-dashed {
+    fill: none;
+    stroke: #d99c43;
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+  }
+  .sk-edge-note {
+    fill: #865513;
+    font-family: var(--font-code);
+    font-size: 10.5px;
+  }
+  .sk-arrow-fill {
+    fill: #849da5;
+  }
+  .sk-arrow-accent {
+    fill: #d99c43;
+  }
+  .sk-node {
+    cursor: pointer;
+  }
+  .sk-node:focus-visible .sk-box {
+    stroke: #d99c43;
+    stroke-width: 2.5;
+  }
+  .sk-box {
+    fill: #ffffff;
+    stroke: rgba(132, 157, 165, 0.7);
+    stroke-width: 1.4;
+    transition:
+      fill 150ms ease,
+      stroke 150ms ease;
+  }
+  .sk-node:hover .sk-box {
+    fill: #f5ede0;
+    stroke: #d99c43;
+  }
+  .sk-node[aria-pressed="true"] .sk-box {
+    fill: #f5ede0;
+    stroke: #d99c43;
+    stroke-width: 2.3;
+  }
+  .sk-title {
+    fill: #162d35;
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .sk-sub {
+    fill: #4a6671;
+    font-family: var(--font-code);
+    font-size: 10.5px;
+  }
+  .sk-tfm {
+    fill: #865513;
+    font-family: var(--font-code);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  :global(.dark) .sk-lane {
+    fill: #829ca5;
+  }
+  :global(.dark) .sk-divider {
+    stroke: rgba(42, 69, 80, 0.7);
+  }
+  :global(.dark) .sk-edge {
+    stroke: #3a5d6a;
+  }
+  :global(.dark) .sk-edge-dashed {
+    stroke: #46c4be;
+  }
+  :global(.dark) .sk-edge-note {
+    fill: #88d6d2;
+  }
+  :global(.dark) .sk-arrow-fill {
+    fill: #3a5d6a;
+  }
+  :global(.dark) .sk-arrow-accent {
+    fill: #46c4be;
+  }
+  :global(.dark) .sk-box {
+    fill: #0f1d24;
+    stroke: #2a4550;
+  }
+  :global(.dark) .sk-node:hover .sk-box,
+  :global(.dark) .sk-node[aria-pressed="true"] .sk-box {
+    fill: #132c33;
+    stroke: #46c4be;
+  }
+  :global(.dark) .sk-node:focus-visible .sk-box {
+    stroke: #46c4be;
+  }
+  :global(.dark) .sk-title {
+    fill: #deeced;
+  }
+  :global(.dark) .sk-sub {
+    fill: #829ca5;
+  }
+  :global(.dark) .sk-tfm {
+    fill: #88d6d2;
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.querySelector("[data-pkg-arch]");
+    if (!root) return;
+
+    const data: Record<
+      string,
+      {
+        layer: string;
+        name: string;
+        badges: string[];
+        desc: string;
+        types: string[];
+        deps: string[];
+      }
+    > = {
+      "source-generator": {
+        layer: "Compile-Time Codegen · Roslyn Analyzer",
+        name: "Surfacekraft.A2ui.SourceGenerator",
+        badges: ["netstandard2.0", "DevelopmentDependency"],
+        desc: 'Reads custom v0.9, v0.9.1, and v1.0 catalog JSON files registered as <AdditionalFiles A2uiCatalog="true" /> and emits strongly-typed C# component builders, enums, Functions.* helpers, FromJson deserializers, and BuildSurfaceMessages at compile time without runtime reflection.',
+        types: ["A2uiCatalogGenerator", "A2UI0001–A2UI0004 Diagnostics"],
+        deps: ["Microsoft.CodeAnalysis.CSharp (compile-time only)"],
+      },
+      "agent-sdk": {
+        layer: "Core Protocol Layer",
+        name: "Surfacekraft.A2ui.AgentSdk",
+        badges: ["net10.0", "IsTrimmable", "IsAotCompatible"],
+        desc: "Implements the core A2UI v0.8, v0.9, v0.9.1, and v1.0 protocol with no framework lock-in. It embeds the upstream schemas and Basic Catalogs, compiles and decompiles Express DSL and DirectJson, validates component graphs and multi-turn RendererState, expands server-side macros, handles v1.0 bidirectional RPC, and emits OpenTelemetry spans and metrics.",
+        types: [
+          "A2uiGenerator",
+          "A2uiRequestProcessor",
+          "A2uiValidator",
+          "MacroExpander",
+          "ComponentTreeFlattener",
+          "SkillGenerator",
+          "A2uiDiagnostics",
+        ],
+        deps: ["Microsoft.Extensions.Logging.Abstractions"],
+      },
+      a2a: {
+        layer: "Protocol Transport · Agent-to-Agent",
+        name: "Surfacekraft.A2ui.AgentSdk.A2a",
+        badges: ["net10.0", "Native AOT"],
+        desc: "Advertises A2UI extension support in A2A AgentCards, negotiates the highest mutually supported protocol version via A2uiA2a.TryActivate, and wraps wire messages in A2uiDataPart envelopes using version-specific MIME types.",
+        types: ["A2uiA2a", "A2uiAgentExtension", "A2uiDataPart"],
+        deps: ["Surfacekraft.A2ui.AgentSdk"],
+      },
+      "agent-framework": {
+        layer: "Multi-Agent Orchestration & Toolsets",
+        name: "Surfacekraft.A2ui.AgentSdk.AgentFramework",
+        badges: ["net10.0", "Native AOT"],
+        desc: "Builds system prompts (A2uiAgentBuilder), adds tool-driven UI emission (SendA2uiToClientToolset), isolates surface ownership and routes actions across sub-agents (A2uiSubagentMap), and converts events into parts.",
+        types: [
+          "A2uiAgentBuilder",
+          "SendA2uiToClientToolset",
+          "A2uiSubagentMap",
+          "EventToPartConverter<T>",
+        ],
+        deps: ["AgentSdk", "AgentSdk.A2a"],
+      },
+      "extensions-ai": {
+        layer: "AI Middleware · Microsoft.Extensions.AI",
+        name: "Surfacekraft.A2ui.Extensions.AI",
+        badges: ["net10.0", "IChatClient Middleware"],
+        desc: "Plugs into any Microsoft.Extensions.AI ChatClientBuilder with .UseA2ui(...). It injects catalog prompts, separates streamed prose from compiled A2UI operations, runs bounded validation retries, falls back from Express to DirectJson when needed, and expands macros.",
+        types: [
+          "A2uiChatClient",
+          "A2uiChatClientOptions",
+          "A2uiMessagesContent",
+          "A2uiLifecycleContent",
+          "ChatOptions.WithA2ui",
+        ],
+        deps: ["AgentSdk", "Microsoft.Extensions.AI"],
+      },
+      "hosting-agui": {
+        layer: "Web Hosting · ASP.NET Core AG-UI",
+        name: "Surfacekraft.A2ui.Hosting.AgUi",
+        badges: ["net10.0", "ASP.NET Core SSE"],
+        desc: "Streams A2UI 1.0 surfaces progressively over AG-UI ACTIVITY_SNAPSHOT and RFC 6902 ACTIVITY_DELTA JSON Patch events. It also generates pending-child placeholders while streaming, reconstructs prior surfaces for follow-up edits, and handles per-thread cancellation.",
+        types: [
+          "A2uiAguiAgent",
+          "A2uiSurfaceEmitter",
+          "ActiveRunRegistry",
+          "UseAguiActivityMessageCompatibility",
+        ],
+        deps: [
+          "AgentSdk",
+          "Extensions.AI",
+          "Microsoft.Agents.AI.Hosting.AGUI.AspNetCore",
+        ],
+      },
+      "hosting-copilotkit": {
+        layer: "Frontend Ecosystem · CopilotKit Runtime v2",
+        name: "Surfacekraft.A2ui.Hosting.CopilotKit",
+        badges: ["net10.0", "CopilotKit v2"],
+        desc: "Adds CopilotKit Runtime v2 discovery, connect, and stop endpoints plus generative-ui-surface envelope conventions onto A2uiAguiAgent in three lines of ASP.NET Core startup code.",
+        types: [
+          "AddA2uiCopilotKitHosting",
+          "UseCopilotKit()",
+          "MapCopilotKitRuntimeEndpoints",
+        ],
+        deps: ["Surfacekraft.A2ui.Hosting.AgUi"],
+      },
+    };
+
+    const nodes = root.querySelectorAll<SVGGElement>(".sk-node");
+    const layerEl = root.querySelector<HTMLElement>("#pa-layer");
+    const nameEl = root.querySelector<HTMLElement>("#pa-name");
+    const metaEl = root.querySelector<HTMLElement>("#pa-meta");
+    const descEl = root.querySelector<HTMLElement>("#pa-desc");
+    const typesEl = root.querySelector<HTMLElement>("#pa-types");
+    const depsEl = root.querySelector<HTMLElement>("#pa-deps");
+
+    function renderChips(
+      container: HTMLElement | null,
+      items: string[],
+      chipClass: string,
+    ) {
+      if (!container) return;
+      container.innerHTML = "";
+      items.forEach((item) => {
+        const span = document.createElement("span");
+        span.className = chipClass;
+        span.textContent = item;
+        container.appendChild(span);
+      });
+    }
+
+    function select(key: string) {
+      const info = data[key];
+      if (!info) return;
+      nodes.forEach((n) =>
+        n.setAttribute("aria-pressed", String(n.dataset.pkg === key)),
+      );
+      if (layerEl) layerEl.textContent = info.layer;
+      if (nameEl) nameEl.textContent = info.name;
+      if (descEl) descEl.textContent = info.desc;
+      renderChips(
+        metaEl,
+        info.badges,
+        "signal-chip font-code text-[0.7rem] font-normal",
+      );
+      renderChips(
+        typesEl,
+        info.types,
+        "rounded border border-[#849da5]/40 bg-[#e0e8eb]/70 px-2 py-0.5 font-code text-[0.72rem] text-[#162d35] dark:border-[#2a4550] dark:bg-[#14252d] dark:text-[#96cfcc]",
+      );
+      renderChips(
+        depsEl,
+        info.deps,
+        "rounded border border-[#849da5]/40 bg-[#e0e8eb]/70 px-2 py-0.5 font-code text-[0.72rem] text-[#2d4852] dark:border-[#2a4550] dark:bg-[#14252d] dark:text-[#a8bfc6]",
+      );
+    }
+
+    nodes.forEach((node) => {
+      const key = node.dataset.pkg || "agent-sdk";
+      node.addEventListener("click", () => select(key));
+      node.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          select(key);
+        }
+      });
+    });
+
+    select("agent-sdk");
+  })();
+</script>

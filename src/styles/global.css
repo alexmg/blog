@@ -98,11 +98,11 @@
   }
 }
 
-.prose pre:not(.expressive-code pre) {
+.prose pre:not(.expressive-code pre):not(.not-prose *) {
   @apply rounded-xl border border-[#c5d4d9] bg-[#f6f9fa] p-4 dark:border-[#253d47] dark:bg-[#0b151b];
 }
 
-.prose :where(pre:not(.expressive-code pre) code) {
+.prose :where(pre:not(.expressive-code pre):not(.not-prose *) code) {
   @apply text-[#162d35] dark:text-[#cad9de];
 }
 
@@ -327,7 +327,8 @@
 .prose :where(table) {
   width: 100%;
   overflow: hidden;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   border: 1px solid rgba(132, 157, 165, 0.38);
   border-radius: 1rem;
   background: linear-gradient(
@@ -364,6 +365,12 @@
   );
 }
 
+.prose :where(th),
+.prose :where(td) {
+  padding: 0.8rem 1.125rem;
+  vertical-align: top;
+}
+
 .prose :where(th) {
   border-bottom: 1px solid rgba(132, 157, 165, 0.38);
   color: #162d35;
@@ -372,6 +379,12 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.prose :where(th) code {
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .dark .prose :where(th) {
@@ -380,13 +393,19 @@
 }
 
 .prose :where(td) {
-  border-top: 1px solid rgba(132, 157, 165, 0.22);
   color: #2d4852;
 }
 
+.prose :where(tbody tr + tr td) {
+  border-top: 1px solid rgba(132, 157, 165, 0.22);
+}
+
 .dark .prose :where(td) {
-  border-top-color: rgba(42, 69, 80, 0.56);
   color: #a8bfc6;
+}
+
+.dark .prose :where(tbody tr + tr td) {
+  border-top-color: rgba(42, 69, 80, 0.56);
 }
 
 .prose :where(tbody tr:nth-child(odd)) {
@@ -411,6 +430,14 @@
 
 .dark .prose :where(tbody tr:hover) {
   background: rgba(70, 196, 190, 0.12);
+}
+
+@media (max-width: 639px) {
+  .prose :where(table) {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 .expressive-code .copy {

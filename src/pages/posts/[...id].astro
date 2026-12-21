@@ -26,33 +26,54 @@ const { Content } = await render(post);
   description={post.data.description}
 >
   <article class="mx-auto max-w-[75ch] py-6">
-    <header class="mb-6">
-      <h1
-        class="font-heading mb-3 text-3xl font-bold"
-      >
+    <header class="mb-8">
+      <h1 class="font-heading mb-3 text-3xl font-bold">
         <Gradient>{post.data.title}</Gradient>
       </h1>
-      <PostDetail post={post} />
+      <PostDetail post={post} showDescription={false} />
+      {post.data.description && (
+        <div
+          role="note"
+          aria-labelledby="post-overview-label"
+          class="relative mt-6 overflow-hidden rounded-xl border border-[#849da5]/35 bg-[#e9eff1]/65 px-5 py-4 dark:border-[#253d47]/90 dark:bg-[#0d1920]/75"
+        >
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,rgba(217,156,67,0)_0%,rgba(217,156,67,0.6)_28%,rgba(70,196,190,0.55)_72%,rgba(70,196,190,0)_100%)] dark:bg-[linear-gradient(90deg,rgba(70,196,190,0)_0%,rgba(70,196,190,0.62)_30%,rgba(217,156,67,0.5)_70%,rgba(217,156,67,0)_100%)]"
+          />
+          <p
+            id="post-overview-label"
+            class="font-heading mb-1.5 flex items-center gap-2 text-[0.72rem] font-bold tracking-[0.18em] text-[#4a6671] uppercase dark:text-[#829ca5]"
+          >
+            <span class="flex items-center gap-1" aria-hidden="true">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#d99c43]" />
+              <span class="h-1.5 w-1.5 rounded-full bg-[#46c4be]" />
+            </span>
+            Overview
+          </p>
+          <p class="text-[0.975rem] leading-relaxed text-[#243f48] dark:text-[#b4c8ce]">
+            {post.data.description}
+          </p>
+        </div>
+      )}
     </header>
 
     <Prose>
       <Content />
     </Prose>
 
-    {
-      post.data.updated && (
-        <footer class="mt-8 border-t border-[#d6e0e4] pt-4 text-sm text-[#56737e] dark:border-[#233a43] dark:text-[#759099]">
-          <p>
-            Last updated:{" "}
-            {post.data.updated.toLocaleDateString(SITE.locale, {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
-          </p>
-        </footer>
-      )
-    }
+    {post.data.updated && (
+      <footer class="mt-8 border-t border-[#d6e0e4] pt-4 text-sm text-[#56737e] dark:border-[#233a43] dark:text-[#759099]">
+        <p>
+          Last updated:{" "}
+          {post.data.updated.toLocaleDateString(SITE.locale, {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })}
+        </p>
+      </footer>
+    )}
   </article>
 
   <BackToTop />

@@ -1,0 +1,270 @@
+---
+title: "Introducing Surfacekraft: A2UI generative UI for .NET"
+description: "Surfacekraft is a .NET 10 SDK, Microsoft.Extensions.AI middleware, ASP.NET Core AG-UI & CopilotKit hosting suite, and Roslyn source generator for the A2UI generative UI protocol."
+date: 2026-12-16
+tags: [surfacekraft, a2ui, dotnet, ai, csharp, asp-net]
+---
+
+import Callout from "@/components/mdx/Callout.astro";
+import SurfaceDemo from "@/components/mdx/SurfaceDemo.astro";
+import PackageArchitecture from "@/components/mdx/PackageArchitecture.astro";
+
+I've been following the [A2UI (Agent-to-User Interface)](https://a2ui.org/) project since it was first announced in December 2025. Right from the start, decoupling the protocol from any specific frontend technology felt like the right approach. Agents describe interfaces as schema-validated JSON messages built from a negotiated catalog of trusted components, leaving the frontend in control of how those components are rendered and styled. Because components execute in their native environment, you don't need to rely on an `iframe` for isolation and security.
+
+The initial specification included syntax that turned out to be difficult for LLMs to output correctly, and each subsequent version took user feedback into account. An important addition was [Express](https://github.com/a2ui-project/a2ui/blob/main/specification/proposals/express/a2ui_express.md), an alternative [inference format](https://a2ui.org/concepts/inference-formats/) to JSON that is easier for models to generate while using fewer tokens. It has taken a year for that process to play out, and the protocol has matured into a solid 1.0 release that I believe is the most flexible and well-designed option currently available.
+
+Today I'm introducing [Surfacekraft](https://surfacekraft.dev), a set of .NET 10 libraries, `Microsoft.Extensions.AI` middleware, ASP.NET Core hosting packages, and a Roslyn source generator implementing A2UI across versions `v0.8`, `v0.9`, `v0.9.1`, and `v1.0`.
+
+## A2UI in five concepts
+
+Before looking at packages and C# code, there are five primitives that every layer of A2UI and Surfacekraft builds on.
+
+A **surface** is a self-contained UI region identified by a `surfaceId`. An agent creates one with `createSurface`, streams or patches its components with `updateComponents`, updates its state with `updateDataModel`, and removes it with `deleteSurface`. Multiple surfaces can live in the same conversation and be updated in place across turns.
+
+On the wire, A2UI uses a **flat component graph** instead of deeply nested JSON trees. Components arrive as a flat list of objects where parents reference children by `id`. Renderers can paint components as tokens stream in without waiting for closing braces, and an agent can update a single button or label in a 50-node surface without resending the whole tree.
+
+Structure (`components`) stays separate from state (`dataModel`) in a **reactive data model**. Component properties bind to JSON Pointer paths (such as `{"@path": "/trip/destination"}` in `v1.0`), and controls like `TextField` or `Slider` two-way bind locally so user edits update client state immediately without round-tripping to an LLM.
+
+Interactive controls send structured `action` events carrying bound data-model context back to the backend. Inputs can also attach synchronous client-side `@checks` (`required`, `email`, `regex`, `length`, `numeric`) for immediate validation, and `v1.0` adds bidirectional **RPC** (`callAgentFunction` and `callRendererFunction`) so a UI can call C# handlers directly without starting a full LLM turn.
+
+Finally, **catalogs and capability negotiation** keep the contract honest. An `A2uiCatalog` is a JSON Schema describing every component, property, enum, and function a renderer supports. Clients advertise their `rendererCapabilities` on each request, and the server negotiates the active catalog so an agent never emits components the client cannot render.
+
+You probably do not want to wire flat component IDs by hand, and LLMs are bad at it too. Surfacekraft lets both models and C# code work with normal nested trees and compiles them down to flat, depth-first post-order A2UI wire envelopes.
+
+Try editing the simulated surface below and switching between Express DSL, C# Builder, and Wire JSON to see how structure, reactive state, client validation, and action events fit together:
+
+<SurfaceDemo />
+
+## Express DSL vs. DirectJson
+
+When an LLM generates raw A2UI wire JSON directly, it burns a lot of tokens on repeated keys, quotes, and manual child ID wiring. Worse, one mismatched ID breaks the component graph.
+
+To avoid that, Surfacekraft supports two inference formats that compile down to the exact same A2UI wire JSON:
+
+| Dimension        | Express DSL (`ExpressFormat`)                   | DirectJson (`DirectJsonFormat`)                     |
+| ---------------- | ----------------------------------------------- | --------------------------------------------------- |
+| Sentinel tags    | `<a2ui> ... </a2ui>`                            | `<a2ui-json> ... </a2ui-json>`                      |
+| Syntax           | Concise constructor calls, `$/path`, `?checks`  | Raw A2UI JSON envelopes and explicit IDs            |
+| Token cost       | Lower, with no manual ID wiring                 | Higher due to verbose JSON syntax                   |
+| Streaming unit   | Statement-by-statement (`ExpressStreamSession`) | Incremental JSON items (`DirectJsonResponseStream`) |
+| Recommended role | Primary default format                          | Fallback or strict JSON workflows                   |
+
+`Surfacekraft.A2ui.AgentSdk` also includes a bidirectional `ExpressDecompiler`. That helps in two situations: you can write few-shot examples once in canonical JSON and render them as Express DSL in prompts, and you can decompile previous surface snapshots from conversation history back into compact `<a2ui>` blocks so follow-up turns can edit an existing UI cleanly in place.
+
+## Package architecture
+
+I wanted to keep the protocol core completely separate from web hosts, frontend frameworks, and AI abstractions. Every runtime library targets `net10.0` with `TreatWarningsAsErrors`, XML docs, deterministic builds, embedded SourceLink symbols, and Native AOT / trimming annotations (`IsTrimmable` and `IsAotCompatible`). The Roslyn source generator targets `netstandard2.0` as a compile-time analyzer.
+
+Click any package in the dependency graph below to inspect its dependencies, key types, and role:
+
+<PackageArchitecture />
+
+`Surfacekraft.A2ui.AgentSdk` sits at the center with a single external dependency (`Microsoft.Extensions.Logging.Abstractions`). It embeds the upstream A2UI specifications and Basic Catalog schemas for `v0.8`, `v0.9`, `v0.9.1`, and `v1.0` directly as assembly resources, so there are no external schema files to manage at runtime. Everything else builds on top of it:
+
+- `Surfacekraft.A2ui.Extensions.AI` plugs into any `Microsoft.Extensions.AI` `IChatClient` pipeline.
+- `Surfacekraft.A2ui.Hosting.AgUi` and `Surfacekraft.A2ui.Hosting.CopilotKit` add progressive SSE surface streaming for ASP.NET Core.
+- `Surfacekraft.A2ui.AgentSdk.A2a` and `Surfacekraft.A2ui.AgentSdk.AgentFramework` handle Agent-to-Agent negotiation, tool-driven UI emission, and multi-agent surface ownership isolation.
+- `Surfacekraft.A2ui.SourceGenerator` compiles custom `catalog.json` schemas into zero-reflection C# builders at build time.
+
+## Getting started in .NET 10
+
+All packages are available on NuGet as pre-releases:
+
+```bash title="Terminal"
+dotnet add package Surfacekraft.A2ui.AgentSdk --prerelease
+dotnet add package Surfacekraft.A2ui.Extensions.AI --prerelease
+```
+
+### 1. Plug into `Microsoft.Extensions.AI` with `.UseA2ui(...)`
+
+The quickest way to add generative UI to an existing .NET AI app is to wrap an `IChatClient` (OpenAI, Azure OpenAI, Anthropic, OpenRouter, Ollama, or LM Studio) with `.UseA2ui(...)`:
+
+```csharp title="Program.cs"
+using Microsoft.Extensions.AI;
+using OpenAI;
+using Surfacekraft.A2ui.AgentSdk.BasicCatalog;
+using Surfacekraft.A2ui.AgentSdk.Core;
+using Surfacekraft.A2ui.AgentSdk.Processor;
+using Surfacekraft.A2ui.Extensions.AI;
+
+var generator = new A2uiGenerator([BasicCatalog.GetConfig(A2uiVersion.V10)]);
+
+IChatClient innerClient = new OpenAIClient(Environment.GetEnvironmentVariable("OPENAI_API_KEY")!)
+    .GetChatClient("gpt-6-luna")
+    .AsIChatClient();
+
+IChatClient chatClient = innerClient
+    .AsBuilder()
+    .UseA2ui(new A2uiChatClientOptions
+    {
+        Generator = generator,
+        DefaultFormat = A2uiInferenceFormat.Express,
+        MaxCompileRetries = 1,
+        EnableExpressToDirectJsonFallback = true,
+    })
+    .UseOpenTelemetry(loggerFactory: loggerFactory)
+    .UseFunctionInvocation(loggerFactory: loggerFactory)
+    .Build();
+
+var messages = new List<ChatMessage>
+{
+    new(ChatRole.System, "You are a personal finance assistant."),
+    new(ChatRole.User, "Create a monthly budget breakdown card with housing, food, and savings."),
+};
+
+await foreach (ChatResponseUpdate update in chatClient.GetStreamingResponseAsync(messages))
+{
+    if (!string.IsNullOrEmpty(update.Text))
+    {
+        Console.Write(update.Text);
+    }
+
+    foreach (var operation in update.GetA2uiMessages())
+    {
+        Console.WriteLine($"\n[A2UI Operation] {operation.ToJsonString()}");
+    }
+
+    if (update.GetA2uiResult() is { } result)
+    {
+        Console.WriteLine(
+            $"\nSurface '{result.SurfaceId}' completed via {result.Format} " +
+            $"(attempts={result.Attempts}, fallback={result.UsedFallback}, totalMs={result.TotalMs}).");
+    }
+}
+```
+
+Under the hood, `A2uiChatClient` injects the negotiated Express prompt snippet into the system instructions and streams conversational `TextContent` alongside progressively compiled `A2uiMessagesContent`. It validates every message with `A2uiValidator` (checking schema rules, duplicate IDs, dangling child references, cycles, orphans, and multi-turn `RendererState`), retries with exact error diagnostics when the model slips up, and falls back from Express DSL to DirectJson if those retries run out.
+
+<Callout title="Middleware ordering" tone="signal">
+  Register <code>.UseA2ui(...)</code> outside <code>.UseOpenTelemetry()</code>{" "}
+  and <code>.UseFunctionInvocation()</code>. That ensures tool-calling loops
+  (database lookups, REST APIs, MCP tools) finish inside a single A2UI attempt
+  before the final UI block is compiled and validated.
+</Callout>
+
+### 2. Stream progressive surfaces from ASP.NET Core
+
+If you want to drive a web frontend over Server-Sent Events using the [AG-UI protocol](https://docs.ag-ui.com/), add `Surfacekraft.A2ui.Hosting.AgUi`. `A2uiAguiAgent` streams an initial `ACTIVITY_SNAPSHOT` (`status: "streaming"`) followed by incremental RFC 6902 `ACTIVITY_DELTA` JSON Patch events as components arrive. While a parent container waits for its children to stream in, `PendingChildPlaceholderFactory` can also synthesize pending-child skeleton frames.
+
+```csharp title="Program.cs"
+using Microsoft.Agents.AI.Hosting.AGUI.AspNetCore;
+using Microsoft.Extensions.AI;
+using Surfacekraft.A2ui.AgentSdk.BasicCatalog;
+using Surfacekraft.A2ui.AgentSdk.Core;
+using Surfacekraft.A2ui.AgentSdk.Processor;
+using Surfacekraft.A2ui.Extensions.AI;
+using Surfacekraft.A2ui.Hosting.AgUi;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddA2uiAguiHosting();
+builder.Services.AddSingleton<IChatClient>(_ => CreateChatClient(builder.Configuration));
+
+builder.Services.AddSingleton(sp =>
+{
+    var catalogConfig = BasicCatalog.GetConfig(A2uiVersion.V10);
+    var options = new A2uiAguiAgentOptions
+    {
+        Name = "default",
+        Catalog = catalogConfig.Catalog,
+        ChatClientOptions = new A2uiChatClientOptions
+        {
+            Generator = new A2uiGenerator([catalogConfig]),
+        },
+        Envelope = new A2uiSurfaceEnvelopeOptions
+        {
+            // Default is "operations"; use "a2ui_operations" for upstream @ag-ui/a2ui-renderer
+            OperationsPropertyName = "operations",
+        },
+    };
+
+    return new A2uiAguiAgent(
+        sp.GetRequiredService<IChatClient>(),
+        options,
+        sp.GetRequiredService<ActiveRunRegistry>(),
+        sp.GetService<ILoggerFactory>());
+});
+
+var app = builder.Build();
+
+// Preserves incoming "role": "activity" snapshots so follow-up turns edit surfaces in place
+app.UseAguiActivityMessageCompatibility("/api/agui/agent/default/run");
+app.MapAGUIServer(
+    "/api/agui/agent/default/run",
+    (HttpContext ctx) => ctx.RequestServices.GetRequiredService<A2uiAguiAgent>());
+
+app.Run();
+```
+
+For a CopilotKit v2 frontend (`<CopilotKit>`), install `Surfacekraft.A2ui.Hosting.CopilotKit`, chain `.UseCopilotKit()` onto `A2uiAguiAgentOptions`, and map `app.MapCopilotKitRuntimeEndpoints(...)` to expose `/info`, `/agent/{agentId}/connect`, and `/agent/{agentId}/stop/{threadId}`.
+
+### 3. Compile custom catalogs into C# at build time
+
+Not every surface needs to come from an LLM, and most real apps need domain components beyond the 18 Basic Catalog primitives (charts, diff viewers, deal cards, or your own design-system widgets).
+
+Reference `Surfacekraft.A2ui.SourceGenerator` and add your `catalog.json` as an `<AdditionalFiles>` item:
+
+```xml title="MyApp.csproj"
+<ItemGroup>
+  <PackageReference Include="Surfacekraft.A2ui.AgentSdk" Version="0.1.0-preview.1" />
+  <PackageReference Include="Surfacekraft.A2ui.SourceGenerator" Version="0.1.0-preview.1"
+                    PrivateAssets="all"
+                    OutputItemType="Analyzer"
+                    ReferenceOutputAssembly="false" />
+</ItemGroup>
+
+<ItemGroup>
+  <AdditionalFiles Include="Catalogs/crm-catalog.json"
+                   A2uiCatalog="true"
+                   A2uiNamespace="MyCompany.Crm.Ui"
+                   A2uiClassName="CrmCatalog" />
+</ItemGroup>
+```
+
+At compile time, the incremental Roslyn generator validates your schema (reporting `A2UI0001`–`A2UI0004` compiler diagnostics if anything is malformed) and generates strongly-typed C# component classes, enums, `Functions.*` helpers, `FromJson` deserializers, and `BuildSurfaceMessages(...)`:
+
+```csharp title="DealSurface.cs"
+using System.Text.Json.Nodes;
+using MyCompany.Crm.Ui;
+
+var root = CrmCatalog.Column(
+    CrmCatalog.DealCard(
+        title: CrmCatalog.Path("/deal/name"),
+        amount: CrmCatalog.Literal("$48,000"),
+        stage: DealStage.Negotiation,
+        onApprove: CrmCatalog.Event("approve_deal", new()
+        {
+            ["dealId"] = CrmCatalog.Path("/deal/id"),
+        }))
+).WithId("root");
+
+IReadOnlyList<JsonObject> messages = CrmCatalog.BuildSurfaceMessages(
+    surfaceId: "deal-overview",
+    root: root,
+    dataModel: initialData);
+```
+
+This avoids runtime schema reflection, works with IntelliSense, and stays compatible with Native AOT.
+
+## Production building blocks
+
+There are a few other pieces included once you move past a single-agent prototype:
+
+- Server-side macros (`MacroExpander`) let you expose concise domain components like `MetricCard` or `FlightCard` in the catalog the LLM sees, then expand them into Basic Catalog primitives on the server before transport. That keeps model output smaller without needing to redeploy the frontend.
+- Multi-agent surface isolation (`A2uiSubagentMap`) tracks `surfaceId` ownership when multiple specialist sub-agents share one user session. It prevents ID collisions, routes client button clicks back to the owning sub-agent, and strips unowned surface data from snapshots.
+- Bidirectional RPC for A2UI `v1.0` lets you register C# `AgentFunction` handlers with `RendererToAgentMessageProcessor` so UI widgets can call backend validation or autocomplete without an LLM turn, or call client functions from .NET with `RendererFunctionCalls.CallAsync(...)`.
+- Portable `SKILL.md` export (`SkillGenerator`) compiles any catalog set and inference format into a single `SKILL.md` file or a modular `SkillSet` directory for skill-loading agents.
+- OpenTelemetry support (`A2uiDiagnostics`) exposes `A2uiDiagnostics.ActivitySourceName` and `A2uiDiagnostics.MeterName` for ASP.NET Core or .NET Aspire `ServiceDefaults`. It reports 8 tracing spans (`a2ui.catalog.load`, `a2ui.parse`, `a2ui.stream`, `a2ui.validate`, `a2ui.macro.expand`, `a2ui.chat`, and related operations) and 13 duration, throughput, retry, and fallback metrics, alongside source-generated `[LoggerMessage]` logging and a typed `A2uiError` exception hierarchy.
+
+## Try the playground
+
+To see progressive streaming, Express/JSON/C# inspection, multi-provider model switching, and custom catalogs running locally, clone the [Surfacekraft repository](https://github.com/alexmg/surfacekraft) and launch the Playground with .NET Aspire:
+
+```bash title="Terminal"
+./scripts/Update-A2uiSubmodule.ps1 -SkipRemoteUpdate
+aspire run
+```
+
+The Playground pairs a .NET 10 AG-UI backend with a Next.js A2UI 1.0 renderer and includes both the Playground v1.0 catalog and a switchable Code Analyzer catalog backed by Roslyn MCP tools for live `.sln` and `.slnx` analysis.
+
+The documentation is up at [surfacekraft.dev](https://surfacekraft.dev), and the packages are on [NuGet](https://www.nuget.org/packages/Surfacekraft.A2ui.AgentSdk) as `0.1.0-preview.*` releases. If you wire it into an `IChatClient` or ASP.NET Core app and run into bugs or edge cases, please open an issue or discussion on [GitHub](https://github.com/alexmg/surfacekraft).
